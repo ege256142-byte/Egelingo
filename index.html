@@ -377,7 +377,9 @@ const SUPABASE_URL = "https://immqoifjrgvlxpprbrlx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qcz9BG1173ibOjpIHSaHLQ_n_HKGDF1";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let cloudUserId = null;
-function usernameEmail(username){return username.trim().toLowerCase()+"@users.egel ingo.com".replace(" ","");}
+function usernameEmail(username){
+  return username.trim().toLowerCase() + "@example.com";
+}
 const units=[
  {name:"Friendship",tr:"Arkadaşlık",icon:"🤝",color:"#eaf8ee",questions:[
   ["True friend","Gerçek arkadaş","Yabancı","Komşu"],["Invitation","Davet","Ödev","Hediye"],["Accept","Kabul etmek","Reddetmek","Unutmak"],["Honest","Dürüst","Tembel","Üzgün"],["Would you like to come?","Gelmek ister misin?","Nereye gidiyorsun?","Saat kaç?"]]},
