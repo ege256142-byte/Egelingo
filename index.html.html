@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgeLingo | İngilizce Maceran</title>
+<style>
+:root{--green:#45c77a;--green2:#239b5a;--navy:#17233f;--ink:#25324b;--muted:#71809a;--bg:#f3f6ff;--yellow:#ffd45c;--purple:#8b75ef;--pink:#ff8ca8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#17233f,#263e68);color:white;padding:17px max(18px,calc((100% - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:900;letter-spacing:.2px}.brand span{color:#77e6a2}
+.xp-pill{background:#31466e;border:1px solid #52658b;padding:10px 15px;border-radius:30px;font-weight:bold;white-space:nowrap}
+.container{max-width:980px;margin:24px auto;padding:0 16px 105px}
+.card{background:white;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px #25345a12;border:1px solid #e9edfa}
+.hero{background:linear-gradient(120deg,#43c879,#239b69);color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden}
+.hero h1{font-size:clamp(24px,4vw,34px);margin:5px 0 8px}.hero p{margin:0;line-height:1.5}.mascot{font-size:82px;filter:drop-shadow(0 7px 4px #166c4733)}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;opacity:.8}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 2px 13px}.section-title h2{margin:0;font-size:21px}
+.level-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:bold;margin-bottom:10px}
+.progress{height:13px;background:#e8edf8;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#45c77a,#9ce6a9);border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f5f7ff;border-radius:17px;padding:15px;text-align:center}.stat b{display:block;font-size:24px;margin:5px 0}.stat span{font-size:13px;color:var(--muted)}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.unit{border:2px solid #edf0fa;border-radius:18px;padding:16px;background:white;display:flex;gap:12px;align-items:center;min-width:0}
+.unit-icon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:#eff8f1}
+.unit h3{margin:0 0 5px;font-size:15px}.unit p{margin:0;color:var(--muted);font-size:12px;line-height:1.35}
+.unit button{margin-left:auto;flex:0 0 auto;width:auto;padding:10px 12px;font-size:13px}
+button{border:0;border-radius:13px;padding:13px 16px;background:#edf1fc;color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(.97);transform:translateY(-1px)}button:disabled{opacity:.6;cursor:default;transform:none}
+.green{background:var(--green2);color:white}.small{padding:9px 12px;font-size:13px}
+.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:center;gap:8px;background:#ffffffed;backdrop-filter:blur(12px);padding:10px;box-shadow:0 -5px 25px #25345a12;z-index:5}
+nav button{width:min(190px,30%);background:transparent;color:#697791}nav button.active{background:#e8f8ed;color:#21834e}
+footer{text-align:center;color:#8994a8;padding:10px;font-size:12px}
+.profile-avatar-wrap{position:relative;display:inline-block}#avatarFallback{right:-8px!important;top:88px!important;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #8b75ef;box-shadow:0 4px 12px #27345a30}#profilePhoto{width:124px;height:124px;border-radius:50%;object-fit:cover;border:5px solid #b9efca;background:#eaf8ee}
+.profile-head{text-align:center}.profile-head h2{margin:10px 0 4px}
+.quiz-word{font-size:clamp(32px,7vw,48px);text-align:center;color:#fff;margin:24px 0 8px;padding:28px 16px;border-radius:24px;background:linear-gradient(135deg,#6257d9,#9279f2 55%,#e18bd7);box-shadow:0 12px 28px #6554c533;animation:popIn .35s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(2deg)}}
+.diamond-pill{background:linear-gradient(135deg,#173c66,#246e9b);border:1px solid #68cfff66;padding:10px 14px;border-radius:30px;color:#c7f2ff;font-weight:900;white-space:nowrap}
+.streak-card{background:linear-gradient(120deg,#fff1d9,#ffe3ed);border:1px solid #ffdbad}.mission{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;background:#f6f7ff;margin:9px 0}.mission .mission-icon{font-size:25px}.mission small{display:block;color:var(--muted);margin-top:3px}.mission b{margin-left:auto;color:#239b5a;white-space:nowrap}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.avatar-item{background:linear-gradient(145deg,#f2f4ff,#fff);border:1px solid #e5e9fa;border-radius:18px;padding:16px;text-align:center}.avatar-art{font-size:54px;display:block;animation:floaty 2.4s ease-in-out infinite}.avatar-item button{margin-top:9px;width:100%}.avatar-frame{outline:5px solid #8b75ef;outline-offset:2px}
+#quiz .card{background:linear-gradient(145deg,#fff,#f4f1ff);border:1px solid #e4ddff;box-shadow:0 14px 35px #453c8b16}#questionHint{background:#fff;border-radius:14px;padding:12px;border:1px solid #e9e6fb}#answers button{min-height:54px;border-radius:16px;background:linear-gradient(120deg,#fff,#f4f6ff);border:2px solid #e1e6f5;box-shadow:0 4px 0 #e5e9f4;transition:all .18s}#answers button:hover{border-color:#9b8af2;transform:translateY(-2px)}#answers button.correct{box-shadow:0 4px 0 #a4e7b8}#answers button.wrong{box-shadow:0 4px 0 #f6b5bd}
+@media(max-width:450px){.shop-grid{grid-template-columns:1fr 1fr}.diamond-pill{padding:8px 10px;font-size:13px}}
+/* EgeLingo avatar studio + celebrations */
+.avatar-composite{height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:0;filter:drop-shadow(0 7px 5px #27345a30);animation:avatarDance 2.2s ease-in-out infinite;z-index:1}
+.avatar-composite .hat{font-size:27px;height:25px;z-index:2;margin-bottom:-4px}.avatar-composite .face{font-size:61px;z-index:1}.avatar-composite .outfit{font-size:36px;margin-top:-10px;z-index:2}
+.avatar-type-tabs{display:flex;gap:8px;margin:8px 0 12px}.avatar-type-tabs button{flex:1}.avatar-type-tabs button.active{background:#6654d9;color:white}
+.avatar-tools select{min-height:42px}.avatar-tools label{min-width:0}
+.avatar-profile-mini{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:72px;font-size:52px}
+@media(max-width:450px){.avatar-tools{grid-template-columns:1fr 1fr}.avatar-stage{width:150px;height:150px}}
+
+.avatar-stage{width:142px;height:142px;margin:8px auto 14px;border-radius:38px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 20%,#fff 0,#fff8 20%,transparent 48%),linear-gradient(145deg,#b8f3d0,#8ed7ff);box-shadow:inset 0 0 0 5px #fff,0 12px 28px #27345a22;overflow:hidden}
+.avatar-stage .avatar-art{font-size:76px;filter:drop-shadow(0 8px 5px #27345a30);animation:avatarDance 2.2s ease-in-out infinite;z-index:1}
+.avatar-stage:before,.avatar-stage:after{content:"✦";position:absolute;color:#fff;font-size:23px;animation:twinkle 1.6s infinite}.avatar-stage:before{top:12px;left:17px}.avatar-stage:after{right:15px;bottom:17px;animation-delay:.7s}
+@keyframes avatarDance{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg) scale(1.06)}}@keyframes twinkle{50%{transform:scale(.5) rotate(70deg);opacity:.35}}
+.avatar-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.avatar-tools label{font-size:12px;font-weight:800;color:var(--muted);display:grid;gap:6px}.avatar-tools select{width:100%;padding:11px;border:1px solid #dfe5f5;border-radius:12px;background:white;color:var(--ink);font-weight:700}
+.avatar-item{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0,#fff 0,#f5f1ff 65%,#e9f7ff 100%);box-shadow:0 7px 18px #26355a12;transition:transform .2s}.avatar-item:hover{transform:translateY(-4px)}.avatar-item .avatar-art{font-size:64px;filter:drop-shadow(0 7px 4px #27345a24)}
+#quiz .card{position:relative;overflow:hidden}#quiz .card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#e8e1ff88;right:-95px;top:-105px;pointer-events:none}#quiz .card>*{position:relative}#answers button{font-size:16px;padding:15px;background:linear-gradient(135deg,#fff,#f1f4ff);border-color:#dfe5fb}#answers button:nth-child(2n){background:linear-gradient(135deg,#fff,#fff2e9)}#answers button:nth-child(3n){background:linear-gradient(135deg,#fff,#eafaf1)}
+#celebrationLayer{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.confetti-piece{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:confettiFall 1.7s ease-in forwards}@keyframes confettiFall{to{transform:translate3d(var(--drift),105vh,0) rotate(760deg);opacity:.15}}
+.feedback.good{color:#16864a;background:#e6ffed;border-radius:14px;padding:12px;animation:popIn .25s ease}.feedback.bad{color:#b52d47;background:#fff0f2;border-radius:14px;padding:12px}
+
+/* EgeLingo özgün öğrenme yolu ve başarı tişörtü */
+.learning-path{position:relative;max-width:680px;margin:12px auto 28px;padding:12px 0 24px;display:flex;flex-direction:column;align-items:center;gap:0}
+.learning-path:before{content:"";position:absolute;top:36px;bottom:44px;left:50%;width:12px;transform:translateX(-50%);border-radius:20px;background:repeating-linear-gradient(to bottom,#a9e9bd 0 18px,#d5f5df 18px 30px);box-shadow:inset 0 2px 5px #21834e20}
+.path-stop{position:relative;width:100%;min-height:112px;display:flex;align-items:center;z-index:1}
+.path-stop:nth-child(odd){justify-content:flex-start;padding-right:54%}.path-stop:nth-child(even){justify-content:flex-end;padding-left:54%}
+.path-node{width:100%;max-width:290px;display:flex;align-items:center;gap:10px;padding:12px;border:2px solid #dfeee4;border-radius:20px;background:linear-gradient(145deg,#fff,#f2fff5);box-shadow:0 6px 0 #d7e9dc,0 10px 22px #25345a12;cursor:pointer;text-align:left}
+.path-node .node-icon{width:54px;height:54px;flex:0 0 54px;border-radius:18px;display:grid;place-items:center;font-size:27px;background:#e5f8eb;border:3px solid #fff;box-shadow:0 3px 8px #26355a20}
+.path-node strong{display:block;font-size:14px}.path-node small{display:block;color:#71809a;font-size:11px;margin-top:4px}.path-node.done{border-color:#55c77e;background:linear-gradient(145deg,#f0fff4,#dff8e8)}.path-node.done .node-icon{background:#48c879;color:white}.path-node:active{transform:translateY(3px);box-shadow:0 3px 0 #d7e9dc}
+.path-stop:nth-child(odd) .path-node{margin-right:4px}.path-stop:nth-child(even) .path-node{margin-left:4px}
+.path-finish{position:relative;z-index:2;border-radius:18px;background:linear-gradient(135deg,#ffe58b,#ffbd55);padding:13px 22px;font-weight:900;box-shadow:0 5px 0 #e5a83c}
+.achievement-shirt{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;width:78px;height:84px;border-radius:18px;background:linear-gradient(145deg,#fff3a6,#ffd45c);color:#624800;font-size:12px;font-weight:1000;line-height:1.05;text-align:center;box-shadow:0 5px 0 #e7b83f;transform:rotate(-4deg);padding:5px}
+.achievement-shirt span{font-size:22px;margin-bottom:3px}
+@media(max-width:520px){.path-stop:nth-child(odd){padding-right:51%}.path-stop:nth-child(even){padding-left:51%}.path-node{padding:8px;gap:7px}.path-node .node-icon{width:44px;height:44px;flex-basis:44px;font-size:22px}.path-node strong{font-size:12px}.path-node small{font-size:10px}.learning-path:before{width:9px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.answer-grid{display:grid;grid-template-columns:1fr;gap:9px}.answer-grid button{text-align:left;background:#f4f6fd;border:2px solid #e8ecf7}.answer-grid button:disabled{opacity:1}.answer-grid button.correct{background:#d9f8e3!important;border-color:#20a65a!important;color:#126b38}.answer-grid button.wrong{background:#ffe0e3!important;border-color:#e34b5d!important;color:#a51f31}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match-grid button{background:#f4f6fd;border:2px solid #e8ecf7;min-height:54px}.match-grid button.picked{border-color:#8b75ef;background:#eeeaff}.match-grid button.matched{background:#d9f8e3;border-color:#20a65a;opacity:.7}.feedback{font-weight:800;min-height:25px;margin:15px 0}
+.result-icon{text-align:center;font-size:72px}.badge-list{display:flex;flex-wrap:wrap;gap:9px}.badge-item{background:#fff8df;border:1px solid #ffe6a0;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:bold}
+
+#welcome{min-height:calc(100vh - 64px);padding:24px 16px;display:grid;place-items:center;background:radial-gradient(circle at 15% 15%,#405c91 0,transparent 30%),radial-gradient(circle at 85% 80%,#1b9c72 0,transparent 34%),linear-gradient(135deg,#111b35,#243c68);overflow:hidden}
+.welcome-wrap{position:relative;width:min(760px,100%);border:1px solid #ffffff30;border-radius:34px;background:linear-gradient(145deg,#ffffff1c,#ffffff09);backdrop-filter:blur(10px);padding:clamp(25px,6vw,58px);text-align:center;color:white;box-shadow:0 28px 80px #0004;overflow:hidden}
+.welcome-content{position:relative;z-index:1}.welcome-mascot{font-size:88px;filter:drop-shadow(0 10px 8px #0004);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.welcome-kicker{font-size:11px;letter-spacing:3px;font-weight:900;color:#a9f5c4;margin:10px 0}
+.welcome-content h1{font-size:clamp(36px,7vw,62px);line-height:1.05;margin:12px 0}.welcome-content h1 span{color:#7df0a8}
+.welcome-content p{max-width:540px;margin:0 auto;color:#e0e9ff;line-height:1.7;font-size:16px}
+.welcome-features{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0}
+.welcome-features span{background:#ffffff18;border:1px solid #ffffff25;border-radius:30px;padding:10px 14px;font-weight:bold;font-size:13px}
+.welcome-start{background:linear-gradient(90deg,#6bea9a,#39c978);color:#123a2a;padding:16px 28px;border-radius:16px;font-size:17px;box-shadow:0 8px 0 #167a4a;min-width:min(280px,100%)}
+.welcome-start:active{transform:translateY(4px);box-shadow:0 4px 0 #167a4a}
+.welcome-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.3}.orb-one{width:180px;height:180px;background:#71edaa;left:-65px;top:-65px}.orb-two{width:230px;height:230px;background:#8c79ff;right:-100px;bottom:-110px}
+.rank-panel{margin-top:18px;background:#f6f4ff;border:1px solid #e8e2ff;border-radius:16px;padding:13px 15px}
+.rank-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#68708b;font-weight:900}.rank-top strong{font-size:15px;color:#5141a1}
+.rank-progress{height:10px;border-radius:20px;background:#e3def8;overflow:hidden;margin-top:10px}.rank-progress div{height:100%;width:0;background:linear-gradient(90deg,#a38cff,#6650d9);border-radius:20px;transition:width .3s}
+.rank-panel p{font-size:12px;color:#737b94;margin:8px 0 0}
+
+@media(max-width:650px){.container{margin:14px auto}.unit-grid{grid-template-columns:1fr}.hero{padding:20px}.mascot{font-size:65px}.stats{gap:8px}.stat{padding:12px 6px}.stat b{font-size:20px}.unit{padding:13px}.unit button{padding:9px}}
+
+/* EgeLingo 2.0 - tema, grafik ve avatar sahnesi */
+body{background-color:#f2f5ff;background-image:radial-gradient(#b9c9f3 1px,transparent 1px),radial-gradient(circle at 90% 8%,#d9d1ff88,transparent 25%),radial-gradient(circle at 5% 85%,#b8f1d588,transparent 28%);background-size:22px 22px,auto,auto;background-position:0 0,0 0,0 0;transition:background .35s}
+body[data-theme="ocean"]{background-color:#eaf7ff;background-image:radial-gradient(#9ccde9 1px,transparent 1px),linear-gradient(135deg,#eaf7ff,#dceaff)}
+body[data-theme="sunset"]{background-color:#fff1e9;background-image:radial-gradient(#f4bca8 1px,transparent 1px),linear-gradient(135deg,#fff1e9,#ffe0ed)}
+body[data-theme="forest"]{background-color:#eaf8ef;background-image:radial-gradient(#9ed9b1 1px,transparent 1px),linear-gradient(135deg,#eaf8ef,#d8f2e5)}
+body[data-theme="galaxy"]{background-color:#201d45;background-image:radial-gradient(#9b8de6 1px,transparent 1px),radial-gradient(circle at 80% 10%,#644cae88,transparent 35%);color:#f3f0ff}
+body[data-theme="galaxy"] .card,body[data-theme="galaxy"] .unit{background:#302b59;color:#f7f4ff;border-color:#514a80}
+body[data-theme="galaxy"] .stat,body[data-theme="galaxy"] .mission{background:#40396d;color:#fff}
+body[data-theme="galaxy"] .stat span,body[data-theme="galaxy"] .unit p{color:#d0c9f0}
+.theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px auto;max-width:520px}
+.theme-choice{border:2px solid #ffffff55!important;border-radius:15px!important;padding:10px 5px!important;color:white!important;background:#ffffff18!important;display:grid;gap:5px;justify-items:center}
+.theme-choice.active{border-color:#8dffb5!important;background:#ffffff35!important;box-shadow:0 0 0 3px #8dffb533}
+.theme-dot{width:42px;height:30px;border-radius:10px;display:block;border:2px solid #ffffffaa}
+.theme-dot.mint{background:linear-gradient(135deg,#b8f3d0,#8ed7ff)}.theme-dot.ocean{background:linear-gradient(135deg,#3b9bd5,#b9d9ff)}.theme-dot.sunset{background:linear-gradient(135deg,#ffb36d,#ff82b3)}.theme-dot.forest{background:linear-gradient(135deg,#248b62,#b5e68d)}.theme-dot.galaxy{background:linear-gradient(135deg,#21174f,#a47bff)}
+.avatar-stage{width:min(100%,360px)!important;height:430px!important;border-radius:34px!important;margin:18px auto 22px!important;overflow:hidden!important;align-items:end!important;padding-bottom:18px!important}
+.avatar-stage .avatar-composite{height:360px!important;justify-content:flex-end!important;transform:scale(1.65);transform-origin:bottom center;margin-bottom:34px}
+.avatar-stage .avatar-composite .hat{font-size:44px;height:40px}.avatar-stage .avatar-composite .face{font-size:120px}.avatar-stage .avatar-composite .outfit{font-size:72px;margin-top:-18px}
+.avatar-studio-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:22px;align-items:start}
+.avatar-stage:after{content:"✦  ✧  ✦";position:absolute;top:18px;right:20px;color:#fff;font-size:25px;letter-spacing:12px;animation:twinkle 2s infinite}
+#quiz .card{background:linear-gradient(145deg,#fff 0%,#f0edff 45%,#e9f9ff 100%);border:2px solid #ded8ff;box-shadow:0 18px 45px #5143a52a}
+#quiz .quiz-word{background:linear-gradient(120deg,#5145c9,#8d69ee,#e17bc5);background-size:200% 200%;animation:popIn .35s ease both,gradientFlow 5s ease infinite;letter-spacing:.3px}
+@keyframes gradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#answers button{animation:answerIn .35s both;position:relative;overflow:hidden}#answers button:nth-child(2){animation-delay:.05s}#answers button:nth-child(3){animation-delay:.1s}#answers button:nth-child(4){animation-delay:.15s}
+@keyframes answerIn{from{opacity:0;transform:translateY(13px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.streak-meter{margin-top:13px;padding:15px;border-radius:18px;background:linear-gradient(110deg,#fff2ce,#ffe0e9);display:flex;align-items:center;justify-content:space-between;gap:12px}.streak-meter strong{font-size:24px;color:#d65b43}
+.chart-card{background:linear-gradient(135deg,#172b54,#3f4c91)!important;color:white!important;overflow:hidden;position:relative}.chart-card:after{content:"✦";position:absolute;right:24px;top:8px;font-size:90px;color:#ffffff12}
+.mini-chart{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;height:150px;margin-top:20px;position:relative;z-index:1}
+.chart-column{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;color:#e7eaff;font-size:12px;font-weight:800}
+.chart-track{height:112px;width:100%;max-width:70px;border-radius:16px;background:#ffffff20;display:flex;align-items:end;overflow:hidden}.chart-fill{width:100%;border-radius:16px;background:linear-gradient(180deg,#8cf2bd,#52c9e8);min-height:5px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.correct-run{display:inline-flex;align-items:center;gap:7px;background:#fff2d7;border:1px solid #ffda8a;color:#92531a;padding:8px 13px;border-radius:30px;font-weight:900}
+@media(max-width:650px){.avatar-studio-layout{grid-template-columns:1fr}.avatar-stage{height:360px!important}.avatar-stage .avatar-composite{transform:scale(1.35)}.theme-picker{grid-template-columns:repeat(3,1fr)}}
+
+/* EgeLingo visual polish: single layered avatar, richer game world */
+body{background-image:radial-gradient(circle at 12px 12px,#aab9e533 2px,transparent 2.5px),radial-gradient(circle at 90% 10%,#b9a7ff55,transparent 28%),radial-gradient(circle at 8% 85%,#86e4bb55,transparent 30%),linear-gradient(135deg,#f4f7ff,#edf8ff)!important;background-size:28px 28px,auto,auto,auto!important}
+.card{border:1px solid #e1e7fb!important;border-radius:24px!important;box-shadow:0 12px 32px #35416f14,0 3px 8px #35416f0a!important;transition:transform .22s,box-shadow .22s}
+.card:hover{box-shadow:0 18px 40px #35416f20!important}
+.section-title h2,.section-title h3{letter-spacing:-.4px}
+.stat{border-radius:20px!important;box-shadow:0 8px 20px #33416b12!important}
+.path-node{border-radius:24px!important;box-shadow:0 7px 0 #cfe4d6,0 14px 24px #33416b17!important;transition:transform .2s,box-shadow .2s}
+.path-node:hover{transform:translateY(-4px) scale(1.015)!important;box-shadow:0 10px 0 #cfe4d6,0 18px 30px #33416b20!important}
+
+.owl-cap-mascot{position:relative;display:inline-block;line-height:1.1}
+.owl-cap-mascot span{position:absolute;right:2px;top:-22px;font-size:.48em;transform:rotate(9deg);filter:drop-shadow(0 3px 2px #17233f55)}
+.avatar-studio-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+.avatar-stage{width:min(100%,560px)!important;height:540px!important;margin:10px auto 4px!important;border-radius:34px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0 12px 42px!important;overflow:hidden!important;position:relative!important}
+.avatar-stage .avatar-composite{height:100%!important;width:100%!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;transform:none!important;margin:0!important;gap:0!important}
+.avatar-stage .avatar-composite .hat{display:none!important}
+.avatar-stage .avatar-composite .face{display:none!important}
+.avatar-stage .avatar-composite .outfit{display:none!important}
+.avatar-full-svg{height:94%!important;width:100%!important;max-width:340px!important;overflow:visible;filter:drop-shadow(0 12px 12px #25345a22);animation:avatarEnter .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes avatarEnter{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.avatar-stage-caption{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-size:11px;font-weight:900;letter-spacing:2px;color:#34415c99;z-index:5}
+.avatar-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;background:linear-gradient(145deg,#f6f7ff,#f0f9ff);padding:16px;border-radius:20px;border:1px solid #e1e8fa}
+.avatar-type-tabs{max-width:560px;width:100%;margin:0 auto!important}
+.answer-accept{background:linear-gradient(135deg,#20b965,#138747)!important;color:#fff!important;border:2px solid #0f7a3d!important;box-shadow:0 5px 0 #0c6834,0 8px 18px #13874733!important;font-weight:1000!important;letter-spacing:1.2px!important;text-shadow:0 1px 1px #07552c!important;min-height:52px!important}
+.answer-accept:hover{filter:brightness(1.08)!important;transform:translateY(-2px)!important}
+@media(max-width:650px){.avatar-stage{height:450px!important}.avatar-stage .avatar-composite{transform:scale(1.45)!important}.avatar-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* 2026 launch, expressive avatar and lively learning map */
+.year-intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#435caa,#17244d 65%,#101832);color:#fff;overflow:hidden;animation:introFade .8s ease 2.6s forwards}
+.year-glow{position:absolute;width:65vmin;height:65vmin;border-radius:50%;background:radial-gradient(circle,#8b75ef66,transparent 68%);filter:blur(8px);animation:glowPulse 1.4s infinite alternate}
+.year-number{position:relative;display:flex;gap:0;font-size:clamp(82px,20vw,190px);font-weight:1000;letter-spacing:-.09em;text-shadow:0 12px 40px #050b25aa}
+.year-number span{display:block;animation:yearSplit 1.15s cubic-bezier(.2,.8,.2,1) 1.25s both}
+.year-number span:first-child{color:#b9f5d0}.year-number span:last-child{color:#ffe28a}
+.year-subtitle{position:relative;margin-top:18px;font-size:clamp(11px,2vw,16px);font-weight:900;letter-spacing:.28em;animation:subtitleIn .8s ease .5s both}
+@keyframes yearSplit{to:transform:translateX(var(--split,0));opacity:0} .year-number span:first-child{--split:-65vw}.year-number span:last-child{--split:65vw}
+@keyframes subtitleIn{from{opacity:0;transform:translateY(14px);letter-spacing:.7em}to{opacity:1;transform:none;letter-spacing:.28em}}
+@keyframes introFade{to{opacity:0;visibility:hidden;pointer-events:none}}@keyframes glowPulse{to{transform:scale(1.22);opacity:.55}}
+.avatar-full-svg .face-skin{stroke:#9b5d49;stroke-opacity:.18;stroke-width:2}.avatar-full-svg .eye{fill:#28253a}.avatar-full-svg .brow{stroke:#49352e;stroke-width:4;stroke-linecap:round}.avatar-full-svg .smile{stroke:#9e4d54;stroke-width:3;fill:none;stroke-linecap:round}
+.avatar-stage{background-image:radial-gradient(circle at 15% 18%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#fff8 0 3px,transparent 4px),linear-gradient(145deg,#c8f6dc,#b8dfff)!important;background-size:42px 42px,58px 58px,auto!important}
+.path-node{animation:pathBob 3.2s ease-in-out infinite;position:relative;overflow:visible!important}.path-stop:nth-child(2n) .path-node{animation-delay:.35s}.path-node .node-icon{transition:transform .25s;box-shadow:0 5px 0 #b7d8c2,0 8px 15px #34416b22!important}.path-node:hover .node-icon{transform:rotate(-9deg) scale(1.12)}
+@keyframes pathBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.confetti-piece{box-shadow:0 2px 5px #14203a30}
+
+
+/* EgeLingo 2026 polish + arena */
+.arena-unit-picker{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto;padding:12px;border-radius:16px;background:#ffffff18;color:#fff}.arena-unit-picker label{font-weight:900}.arena-unit-picker select{padding:10px 14px;border-radius:12px;border:2px solid #e9c878;font-weight:800;color:#343052;background:#fff}.arena-winner{font-size:clamp(26px,5vw,42px);font-weight:1000;color:#ffe58b;text-shadow:0 3px 0 #9b5b2d;animation:popIn .45s ease}
+body{background-color:#f4f6ff;background-image:radial-gradient(#9aa9d51c 1.2px,transparent 1.2px),radial-gradient(circle at 12% 8%,#c4f3d755,transparent 28%),radial-gradient(circle at 88% 20%,#d8c9ff55,transparent 30%);background-size:22px 22px,auto,auto;background-attachment:fixed}
+.card{box-shadow:0 14px 34px #28365c14,0 2px 5px #28365c08;transition:transform .22s,box-shadow .22s}.card:hover{box-shadow:0 18px 42px #28365c1c}
+.path-node{animation:pathBob 2.4s ease-in-out infinite;box-shadow:0 8px 0 #d5e8dc,0 13px 24px #27345a18!important}.path-stop:nth-child(odd) .path-node{animation-delay:.45s}.path-node.done{background:linear-gradient(135deg,#baf2ca,#62d88e)!important}
+.path-node .node-icon{animation:nodePulse 2s ease-in-out infinite}@keyframes nodePulse{50%{transform:scale(1.09) rotate(4deg)}}
+.welcome-content{animation:welcomeRise .85s cubic-bezier(.2,.8,.2,1) both}@keyframes welcomeRise{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.quiz-word{background-size:200% 200%;animation:quizGlow 5s ease infinite,popIn .35s ease both}@keyframes quizGlow{50%{background-position:100% 50%}}
+.avatar-full-svg .hair-main{fill:var(--hair,#3b2936)}.avatar-full-svg .hair-fringe{fill:var(--hair,#3b2936)}
+.avatar-stage{background-image:radial-gradient(circle at 15% 18%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#fff8 0 3px,transparent 4px),linear-gradient(145deg,#c8f6dc,#b8dfff)!important;background-size:42px 42px,58px 58px,auto!important}
+.arena-launch{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(120deg,#242b54,#51408c);color:#fff}.arena-launch p{margin:5px 0 0;color:#e2e5ff}.arena-launch .eyebrow{color:#b9f5d0}.arena-card{background:linear-gradient(145deg,#fff,#f2f0ff);overflow:hidden}.arena-heading{text-align:center;margin:18px 0;font-size:clamp(20px,4vw,30px);font-weight:1000;color:#493b84}.arena-heading small{display:block;font-size:13px;color:#78829c;margin-top:5px}.fighters{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:24px 12px 18px;border:8px solid #d8def0;border-radius:26px;background:repeating-linear-gradient(0deg,#ffffff 0 22px,#f0f3ff 22px 44px);box-shadow:inset 0 0 0 5px #ffffff,0 8px 0 #c4cce0;position:relative}.fighters:before,.fighters:after{content:"";position:absolute;left:-8px;right:-8px;height:5px;background:#ee7890;box-shadow:0 28px #ee7890,0 56px #ee7890;opacity:.8;pointer-events:none}.fighters:before{top:16px}.fighters:after{bottom:16px;opacity:.25}.fighter{text-align:center;background:linear-gradient(145deg,#f5f7ff,#e9efff);border:1px solid #dfe5fa;border-radius:20px;padding:15px 8px;transition:transform .2s}.fighter.hit{animation:takeHit .45s ease}.fighter.punch{animation:punch .38s ease}.fighter-avatar{font-size:clamp(52px,10vw,82px);filter:drop-shadow(0 8px 4px #29365a22);animation:fighterIdle 2s ease-in-out infinite}.versus{font-weight:1000;color:#ed6680;font-size:23px;text-shadow:0 3px #ffd7df}.health-track{height:13px;background:#dce2f1;border-radius:20px;overflow:hidden;margin:9px 4px}.health-fill{height:100%;width:100%;background:linear-gradient(90deg,#3acb79,#9de7a9);border-radius:20px;transition:width .5s}.fighter b{font-size:11px;color:#58647f}.arena-question{margin:10px 0;padding:23px 14px;text-align:center;border-radius:20px;background:linear-gradient(135deg,#6556d8,#a06fe5,#e18bb8);color:white;font-size:clamp(22px,5vw,34px);font-weight:1000;box-shadow:0 10px 25px #7860c833;animation:popIn .3s ease}.arena-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.arena-player-answers{display:grid;gap:8px;padding:12px;border-radius:16px;background:#f5f6ff}.arena-player-answers strong{text-align:center;color:#554b86}.arena-answers button{background:#fff;border:2px solid #e0e5f5;box-shadow:0 4px 0 #dfe4f0;min-height:56px}.arena-answers button:active{transform:scale(.97)}.arena-feedback{text-align:center;min-height:28px;font-weight:800;color:#625b82}.arena-feedback.win{color:#159451;animation:popIn .25s ease}@keyframes fighterIdle{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes punch{35%{transform:translateX(28px) rotate(12deg) scale(1.1)}}@keyframes takeHit{25%{transform:translateX(-14px) rotate(-8deg);filter:grayscale(.3)}}
+@media(max-width:560px){.arena-launch{align-items:stretch;flex-direction:column}.arena-answers{grid-template-columns:1fr}.fighters{gap:6px}.fighter{padding:12px 5px}.arena-answers{grid-template-columns:1fr}}
+
+
+/* Tema arka planlari: secilen tema diger genel arka plan kurallarindan ustun gelir. */
+body[data-theme="mint"]{background-color:#effaf4!important;background-image:radial-gradient(#80cda333 1.4px,transparent 1.5px),radial-gradient(circle at 10% 8%,#b6f1d055,transparent 30%),radial-gradient(circle at 88% 75%,#c7d9ff66,transparent 32%),linear-gradient(135deg,#f3fff8,#e8f4ff)!important;background-size:24px 24px,auto,auto,auto!important;background-attachment:fixed!important}
+body[data-theme="ocean"]{background-color:#eaf7ff!important;background-image:radial-gradient(#69b6df55 1.5px,transparent 1.6px),radial-gradient(circle at 12% 12%,#8be0f266,transparent 32%),radial-gradient(circle at 90% 80%,#9cbbff66,transparent 32%),linear-gradient(135deg,#eafaff,#dce8ff)!important;background-size:26px 26px,auto,auto,auto!important;background-attachment:fixed!important}
+body[data-theme="sunset"]{background-color:#fff1e9!important;background-image:radial-gradient(#e99d9b44 1.5px,transparent 1.6px),radial-gradient(circle at 12% 8%,#ffc77d88,transparent 32%),radial-gradient(circle at 90% 80%,#f3a9d066,transparent 34%),linear-gradient(135deg,#fff5df,#ffe3ed)!important;background-size:26px 26px,auto,auto,auto!important;background-attachment:fixed!important}
+body[data-theme="forest"]{background-color:#eaf8ef!important;background-image:radial-gradient(#74bf8b55 1.5px,transparent 1.6px),radial-gradient(circle at 12% 8%,#8fe0a866,transparent 32%),radial-gradient(circle at 90% 80%,#b4d9a766,transparent 34%),linear-gradient(135deg,#f0fff3,#d9f1df)!important;background-size:26px 26px,auto,auto,auto!important;background-attachment:fixed!important}
+body[data-theme="galaxy"]{background-color:#191633!important;background-image:radial-gradient(#c7b9ff88 1px,transparent 1.5px),radial-gradient(circle at 15% 10%,#7856bb99,transparent 34%),radial-gradient(circle at 90% 80%,#325d9b99,transparent 38%),linear-gradient(135deg,#17152f,#29204d)!important;background-size:32px 32px,auto,auto,auto!important;background-attachment:fixed!important;color:#f6f2ff!important}
+body[data-theme="galaxy"] .container{color:#f6f2ff}body[data-theme="galaxy"] .card:not(.hero):not(.arena-launch){background:linear-gradient(145deg,#302a55,#262344)!important;color:#f7f3ff!important;border-color:#554b80!important}body[data-theme="galaxy"] .path-node{background:linear-gradient(145deg,#40396d,#302a55)!important;color:#fff!important;border-color:#675b99!important}body[data-theme="galaxy"] .path-node small{color:#d2c9f4!important}body[data-theme="galaxy"] .stat,body[data-theme="galaxy"] .mission{background:#40396d!important;color:#fff!important}body[data-theme="galaxy"] #questionHint{background:#40396d!important;color:#fff!important}body[data-theme="galaxy"] #quiz .card{background:linear-gradient(145deg,#302a55,#262344)!important}
+.sound-dock{position:fixed;right:14px;top:38%;z-index:20;width:206px;padding:13px;border:1px solid #ffffffb8;border-radius:19px;background:linear-gradient(145deg,#ffffffed,#edf4ffed);box-shadow:0 14px 36px #25345a25;backdrop-filter:blur(12px);color:#26324d;font-size:12px}
+.sound-dock-title{font-weight:1000;font-size:13px;margin-bottom:9px}.sound-row{display:flex;gap:7px}.sound-toggle{flex:1;background:linear-gradient(135deg,#7b6bea,#5144bd);color:#fff;padding:10px 8px;font-size:12px}.sound-icon-btn{padding:8px 10px}.sound-volume{display:grid;gap:5px;margin:10px 0;font-weight:800}.sound-volume input{width:100%;accent-color:#6b5bd5}.sound-upload{display:block;padding:9px;border-radius:11px;background:#e8edff;font-weight:900;cursor:pointer}.sound-upload input{display:block;width:100%;font-size:10px;margin-top:5px}.sound-dock small{display:block;color:#68748d;margin-top:8px;line-height:1.4}
+.arena-card{background:radial-gradient(circle at 50% 0,#fff8d888,transparent 35%),linear-gradient(145deg,#20294f,#342d67 55%,#512d65)!important;color:#fff!important;border:5px solid #e9c878!important;box-shadow:0 18px 45px #151b3b55!important;position:relative}.arena-card:before{content:"🏟️  ✦  🏟️";display:block;text-align:center;font-size:20px;letter-spacing:12px;color:#ffe49b;margin:0 0 8px}.arena-heading{color:#ffe9a6!important;text-shadow:0 3px 8px #0005}.arena-heading small{color:#e0dafa!important}.fighters{background:repeating-linear-gradient(0deg,#f8f7ff 0 22px,#e8edff 22px 44px)!important;border:10px solid #d3a94f!important;box-shadow:inset 0 0 0 5px #fff,0 9px 0 #98753a,0 16px 25px #090f2d66!important}.fighters:before,.fighters:after{background:#d84c68!important;box-shadow:0 28px #d84c68,0 56px #d84c68!important}.fighter{background:linear-gradient(145deg,#fff,#e7edff)!important;color:#2c3150!important;border:2px solid #ffe49b!important}.arena-question{background:linear-gradient(135deg,#f3b64d,#ec6c86,#8c64dc)!important;box-shadow:0 10px 25px #0004!important}.arena-player-answers{background:linear-gradient(145deg,#f9f7ff,#e6eaff)!important;border:2px solid #d5c8ff}.arena-answers button{position:relative;z-index:2;pointer-events:auto;background:linear-gradient(135deg,#fff,#e8f6ff)!important;color:#26324d!important}.arena-feedback{color:#fff!important}.arena-feedback.win{color:#9cffc1!important}
+@media(max-width:760px){.sound-dock{top:auto;bottom:78px;right:10px;width:190px}.sound-dock-title{font-size:12px}.container{padding-bottom:190px}}
+
+
+/* Arena visual refresh: bright cartoon stadium inspired by the preview */
+#battle .arena-card{background:linear-gradient(180deg,#171d45 0%,#30265f 42%,#f8f4ff 42.2%);border:4px solid #ffd36b;box-shadow:0 18px 45px #17143c55;overflow:hidden}
+#battle .arena-heading{color:#fff;text-shadow:0 3px 0 #563b9b,0 0 18px #b9a1ff;margin:16px 0 20px}
+#battle .arena-heading small{color:#fce9a8}
+#battle .arena-heading:after{content:'📣  HAYDİ!  •  📣  HAYDİ!  •  📣';display:block;margin:12px auto 0;max-width:max-content;padding:7px 16px;border-radius:999px;background:linear-gradient(90deg,#ff668e,#ffb84d);color:#fff;font-size:12px;letter-spacing:1px;text-shadow:none;box-shadow:0 4px 0 #a94e79;animation:arenaCrowd 1.8s ease-in-out infinite}
+@keyframes arenaCrowd{50%{transform:scale(1.04);filter:brightness(1.15)}}
+#battle .arena-unit-picker{background:#ffffff18;border:1px solid #ffffff44;border-radius:14px;padding:10px;color:#fff}
+#battle .arena-unit-picker label{color:#fff}
+#battle .fighters{margin-top:14px;padding:38px 14px 28px;border:10px solid #f8c95d;border-radius:25px;background:radial-gradient(ellipse at 50% 5%,#fff9 0 4%,transparent 35%),linear-gradient(180deg,#a7d9ff 0%,#d8edff 32%,#8f7ce8 32%,#6b58c8 100%);box-shadow:inset 0 0 0 5px #fff,0 10px 0 #a67a36,0 18px 28px #14123d55;}
+#battle .fighters:before{top:12px;left:0;right:0;height:7px;background:#ff658c;box-shadow:0 25px #fff,0 50px #ff658c;opacity:.95}
+#battle .fighters:after{bottom:12px;left:0;right:0;height:6px;background:#fff;box-shadow:0 -24px #ff658c,0 -48px #fff;opacity:.9}
+#battle .fighter{position:relative;z-index:1;background:linear-gradient(160deg,#fff,#e8f1ff);border:3px solid #fff;border-radius:22px;box-shadow:0 8px 0 #53479b,0 12px 20px #17143c55;padding:16px 8px}
+#battle .fighter:first-child{transform:rotate(-2deg)}#battle .fighter:last-child{transform:rotate(2deg)}
+#battle .fighter strong{display:inline-block;background:linear-gradient(90deg,#ff668e,#ffad58);color:white;padding:5px 12px;border-radius:999px;font-size:13px;letter-spacing:1px;box-shadow:0 3px 0 #b54f78}
+#battle .fighter-avatar{font-size:clamp(60px,12vw,94px);filter:drop-shadow(0 9px 3px #17143c55);}
+#battle .versus{position:relative;z-index:2;color:#fff;font-size:28px;background:#ff668e;border:4px solid #fff;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;box-shadow:0 5px 0 #a33e72}
+#battle .arena-question{border:3px solid #fff;box-shadow:0 8px 0 #4e3a9b,0 12px 25px #3d2b8755;background:linear-gradient(120deg,#ff658c,#9a65e9,#4e9fe8);}
+#battle .arena-player-answers{background:linear-gradient(145deg,#fff,#f0edff);border:2px solid #e2dcff;box-shadow:0 5px 0 #d4c9f5}
+#battle .arena-player-answers button{border-radius:13px;font-weight:800;transition:transform .15s,box-shadow .15s}
+#battle .arena-player-answers button:active{transform:translateY(3px) scale(.98)}
+#battle .arena-feedback{color:#51447f;font-weight:800}
+@media(max-width:560px){#battle .fighters{gap:7px;padding:34px 6px 25px;border-width:7px}#battle .fighter{padding:12px 4px}#battle .fighter strong{font-size:10px;padding:4px 7px}#battle .versus{width:44px;height:44px;font-size:20px}}
+
+</style>
+</head>
+<body>
+<div id="yearIntro" class="year-intro" aria-label="2026 EgeLingo"><div class="year-glow"></div><div class="year-number"><span>20</span><span>26</span></div><div class="year-subtitle">YENİ BİR ÖĞRENME MACERASI</div></div>
+<header><div class="brand">🌱 Ege<span>Lingo</span></div><div style="display:flex;gap:8px;align-items:center"><div class="xp-pill">⭐ <span id="xp">0</span> XP</div><div class="diamond-pill">💎 <span id="diamonds">0</span></div></div></header>
+
+<section id="welcome">
+ <div class="welcome-wrap">
+  <div class="welcome-orb orb-one"></div><div class="welcome-orb orb-two"></div>
+  <div class="welcome-content">
+   <div class="welcome-mascot owl-cap-mascot">🦉<span>🎓</span></div>
+   <div class="welcome-kicker">ÖĞREN · OYNA · SEVİYE ATLA</div>
+   <h1>EgeLingo'ya<br><span>Hoş Geldiniz!</span></h1>
+   <p>İngilizce macerana hoş geldin! 8. sınıfın 10 ünitesinde ilerle, 500 soruyu çöz, XP topla ve yeni rütbelerin kilidini aç.</p>
+   <div style="margin:20px auto 4px;font-weight:900;color:#d9ffe7">🌈 Önce oyun temasını seç</div>
+   <div class="theme-picker" id="welcomeThemePicker">
+    <button class="theme-choice active" data-theme-choice="mint" onclick="setTheme('mint')"><i class="theme-dot mint"></i>Nane</button>
+    <button class="theme-choice" data-theme-choice="ocean" onclick="setTheme('ocean')"><i class="theme-dot ocean"></i>Okyanus</button>
+    <button class="theme-choice" data-theme-choice="sunset" onclick="setTheme('sunset')"><i class="theme-dot sunset"></i>Gün batımı</button>
+    <button class="theme-choice" data-theme-choice="forest" onclick="setTheme('forest')"><i class="theme-dot forest"></i>Orman</button>
+    <button class="theme-choice" data-theme-choice="galaxy" onclick="setTheme('galaxy')"><i class="theme-dot galaxy"></i>Galaksi</button>
+   </div>
+   <div class="welcome-features"><span>📚 10 Ünite</span><span>🎯 500 Soru</span><span>🏆 Rütbe Sistemi</span></div>
+   <div style="max-width:390px;margin:22px auto 0;display:grid;gap:10px">
+    <input id="authName" placeholder="Kullanıcı adı (3-20 karakter)" autocomplete="username" style="padding:14px;border-radius:12px;border:1px solid #ffffff55;font-size:16px">
+    <input id="authPassword" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password" style="padding:14px;border-radius:12px;border:1px solid #ffffff55;font-size:16px">
+    <button class="welcome-start" onclick="registerUser()">📝 Kayıt Ol</button>
+    <button onclick="loginUser()" style="background:#ffffff20;color:white;border:1px solid #ffffff55">Giriş Yap</button>
+    <p id="authMessage" style="min-height:20px;font-size:13px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+<section id="home">
+ <div class="card hero"><div><div class="eyebrow">İngilizce maceran başlıyor</div><h1>Hazır mısın, <span id="homeUsername">öğrenci</span>? 🚀</h1><p>Her gün biraz ilerle, XP kazan ve<br>8. sınıf İngilizce ünitelerini tamamla!</p></div><div class="mascot owl-cap-mascot">🦉<span>🎓</span></div></div>
+ <div class="card">
+  <div class="level-row"><span>🏅 <span id="levelName">Çaylak</span> seviyesi</span><span id="levelXP">0 / 100 XP</span></div>
+  <div class="progress"><div class="bar" id="levelBar"></div></div>
+
+ <div class="rank-panel">
+  <div class="rank-top"><span>🏅 RÜTBE SIRALAMAN</span><strong id="rankName">🥉 Bronz</strong></div>
+  <div class="rank-progress"><div id="rankBar"></div></div>
+  <p id="rankText">Bir sonraki rütbeye doğru ilerle!</p>
+ </div>
+
+ </div>
+ <div class="stats">
+  <div class="stat">🔥<b id="dailyCount">0 / 5</b><span>Günlük soru</span></div>
+  <div class="stat">⭐<b id="homeXP">0</b><span>Toplam XP</span></div>
+  <div class="stat">🏆<b id="homeCompleted">0</b><span>Biten ünite</span></div>
+ </div>
+ <div class="card chart-card"><div class="eyebrow">📊 Gelişim panelin</div><h2 style="margin:7px 0 0">Her adımda güçleniyorsun!</h2><p style="margin:5px 0;color:#dce5ff">XP, elmas ve tamamladığın üniteler</p><div class="mini-chart"><div class="chart-column"><div class="chart-track"><div class="chart-fill" id="chartXP"></div></div><span>⭐ XP</span></div><div class="chart-column"><div class="chart-track"><div class="chart-fill" id="chartDiamonds"></div></div><span>💎 Elmas</span></div><div class="chart-column"><div class="chart-track"><div class="chart-fill" id="chartUnits"></div></div><span>📚 Ünite</span></div></div></div>
+ <div class="card streak-card"><div class="level-row"><span>🔥 Günlük serin</span><strong><span id="streakCount">0</span> gün</strong></div><p style="margin:0;color:#8b5c44">Her gün en az bir soru çöz, serini koru!</p></div>
+ <div class="card"><div class="section-title" style="margin-top:0"><h2>🎯 Günlük görevler</h2><span style="font-weight:900;color:#239b5a" id="missionProgress">0/3</span></div><div id="missions"></div></div>
+ <div class="section-title"><h2>🗺️ Öğrenme yolun</h2><button class="small" onclick="openTab('lessons')">Tüm üniteler →</button></div>
+ <div id="homeUnits" class="learning-path"></div>
+ <div class="card arena-launch"><div><span class="eyebrow">⚡ YENİ OYUN MODU</span><h2>🥊 Kelime Arenası</h2><p>İki karakter, aynı soru! İlk doğru cevap veren rakibine 1 hasar verir.</p></div><button class="green" onclick="startBattle()">Arenaya gir →</button></div>
+</section>
+
+<section id="lessons" class="hidden">
+ <div class="card"><div class="eyebrow" style="color:#239b5a">8. sınıf İngilizce</div><h1 style="margin:7px 0">📚 Ünite haritası</h1><p style="color:var(--muted);margin:0">Bir ünite seç, soruları çöz ve XP topla!</p></div>
+ <div id="allUnits" class="learning-path"></div>
+</section>
+
+<section id="profile" class="hidden">
+ <div class="card profile-head">
+  <div class="profile-avatar-wrap"><span id="avatarFallback" class="avatar-art" style="font-size:30px;position:absolute;right:calc(50% - 65px);top:92px">🦉</span><img id="profilePhoto" src="" alt="Profil fotoğrafı" style="display:none"></div>
+  <h2 id="username">Öğrenci</h2><p style="color:var(--muted)">EgeLingo Öğrencisi 🌱</p><button class="small" onclick="logoutUser()">↪ Çıkış yap</button>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+  <button class="green" id="changePhotoButton" type="button">📸 Gerçek fotoğrafımı yükle</button>
+ </div>
+ <div class="card">
+  <div class="section-title" style="margin-top:0"><h3>🎨 Avatar tasarım stüdyosu</h3><span>✨ Kendin tasarla</span></div>
+  <div class="avatar-studio-layout"><div class="avatar-stage" id="avatarStage"><div class="avatar-composite" id="studioAvatar"><span class="hat"></span><span class="face">🦉</span><span class="outfit"></span></div><div class="avatar-stage-caption">KARAKTERİNİN ÖN İZLEMESİ</div></div>
+  <div class="avatar-type-tabs"><button type="button" id="humanTab" class="active" onclick="setAvatarType('human')">🧑 İnsan avatarı</button><button type="button" id="animalTab" onclick="setAvatarType('animal')">🐼 Hayvan avatarı</button></div>
+  <div><h3 style="margin:8px 0 12px">🧩 Karakterini burada düzenle — seçtiklerin karakterin üzerinde görünür</h3><div class="avatar-tools">
+   <label id="humanFaceLabel">Yüz görünümü<select id="humanFace" onchange="customizeAvatar()"><option value="👩">Kadın yüzü</option><option value="👨">Erkek yüzü</option><option value="🧑">Nötr yüz</option></select></label>
+   <label id="skinLabel">Ten rengi<select id="skinTone" onchange="customizeAvatar()"><option value="🏻">Açık</option><option value="🏼">Açık-orta</option><option value="🏽" selected>Orta</option><option value="🏾">Koyu-orta</option><option value="🏿">Koyu</option></select></label>
+   <label id="hairLabel">Saç modeli<select id="hairStyle" onchange="customizeAvatar()"><option value="🦱">Kıvırcık</option><option value="🦰">Kızıl</option><option value="🦳">Gri</option><option value="💇">Uzun saç</option><option value="🧑‍🦱">Kısa kıvırcık</option><option value="🦲">Kel</option></select></label>
+   <label id="animalLabel" class="hidden">Hayvanını seç<select id="animalChoice" onchange="customizeAvatar()"><option value="🦉">Baykuş</option><option value="🦊">Tilki</option><option value="🐼">Panda</option><option value="🐯">Kaplan</option><option value="🐸">Kurbağa</option><option value="🐱">Kedi</option><option value="🐶">Köpek</option><option value="🐲">Ejderha</option><option value="🦄">Tekboynuz</option><option value="🦁">Aslan</option><option value="🐻">Ayı</option><option value="🐰">Tavşan</option></select></label>
+   <label>Şapka<select id="avatarHat" onchange="customizeAvatar()"><option value="🎓">Mezuniyet kepi</option><option value="🧢">Şapka</option><option value="👑">Taç</option><option value="🤠">Kovboy şapkası</option><option value="🎀">Fiyonk</option><option value="">Yok</option></select></label>
+   <label>Kıyafet<select id="avatarOutfit" onchange="customizeAvatar()"><option value="👕">Tişört</option><option value="🧥">Ceket</option><option value="👔">Takım elbise</option><option value="👗">Elbise</option><option value="🥋">Dövüş kıyafeti</option><option value="🦺">Spor yeleği</option><option value="🏅SERİ">Serisi & Başarılar tişörtü</option></select></label>
+   <label>Aksesuar<select id="avatarAccessory" onchange="customizeAvatar()"><option value="✨">Yıldız</option><option value="🕶️">Gözlük</option><option value="🎒">Sırt çantası</option><option value="🎧">Kulaklık</option><option value="🚀">Roket rozeti</option><option value="">Yok</option></select></label>
+   <label>Arka plan<select id="avatarBg" onchange="customizeAvatar()"><option value="mint">Nane yeşili</option><option value="sky">Gökyüzü</option><option value="sunset">Gün batımı</option><option value="berry">Mor rüya</option><option value="gold">Altın parıltı</option></select></label>
+   <label>Çerçeve<select id="avatarFrame" onchange="customizeAvatar()"><option value="#ffffff">Beyaz</option><option value="#ffd45c">Altın</option><option value="#8b75ef">Mor</option><option value="#45c77a">Yeşil</option><option value="#ff8ca8">Pembe</option></select></label>
+  </div>
+  <button class="green" style="width:100%;margin-top:12px" onclick="saveDesignedAvatar()">💾 Tasarımımı kaydet ve kullan</button>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:0">Gerçek fotoğrafını yükleyebilir ya da insan/hayvan avatarını saç, ten rengi, şapka ve kıyafetlerle tasarlayabilirsin. Tasarımın hesabında saklanır.</p></div></div>
+ <div class="card"><h3>🌈 Uygulama görünümü</h3><p style="color:var(--muted)">Temanı istediğin zaman değiştirebilirsin.</p><div class="theme-picker" id="profileThemePicker">
+ <button class="theme-choice" data-theme-choice="mint" onclick="setTheme('mint')"><i class="theme-dot mint"></i>Nane</button><button class="theme-choice" data-theme-choice="ocean" onclick="setTheme('ocean')"><i class="theme-dot ocean"></i>Okyanus</button><button class="theme-choice" data-theme-choice="sunset" onclick="setTheme('sunset')"><i class="theme-dot sunset"></i>Gün batımı</button><button class="theme-choice" data-theme-choice="forest" onclick="setTheme('forest')"><i class="theme-dot forest"></i>Orman</button><button class="theme-choice" data-theme-choice="galaxy" onclick="setTheme('galaxy')"><i class="theme-dot galaxy"></i>Galaksi</button></div></div>
+ <div class="stats">
+  <div class="stat">💎<b id="profileDiamonds">0</b><span>Elmas</span></div>
+  <div class="stat">⭐<b id="profileXP">0</b><span>Toplam XP</span></div>
+  <div class="stat">🏆<b id="completed">0</b><span>Biten ünite</span></div>
+  <div class="stat">🎖️<b id="badgeCount">0</b><span>Rozet</span></div>
+ </div>
+ <div class="card"><div class="section-title" style="margin-top:0"><h3>🛍️ Avatar mağazası</h3><strong>💎 <span id="shopDiamonds">0</span></strong></div><p style="color:var(--muted)">Elmaslarını kullan, profilinde yeni animasyonlu avatarlar sergile!</p><div id="avatarShop" class="shop-grid"></div></div>
+ <div class="card"><h3>🎖️ Rozet koleksiyonum</h3><div id="badges" class="badge-list"><span style="color:var(--muted)">İlk dersini tamamla, ilk rozetini kazan!</span></div></div>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="card">
+  <button onclick="goHome()">← Çıkış</button>
+  <div class="section-title"><h2 id="quizUnitTitle">📚 Ünite</h2><strong id="number">1 / 5</strong></div>
+  <div class="progress"><div class="bar" id="quizBar"></div></div>
+  <div class="quiz-word" id="word">Hello</div>
+  <p id="questionHint" style="text-align:center;color:var(--muted)">Doğru Türkçe anlamı seç:</p><div class="streak-meter"><span>⚡ Arka arkaya doğru</span><strong id="correctRun">0 🔥</strong></div>
+  <div id="answers" class="answer-grid"></div>
+  <p id="feedback" class="feedback"></p>
+  <button id="next" class="green hidden" onclick="nextQuestion()">Sonraki soru →</button>
+ </div>
+</section>
+
+<section id="battle" class="hidden">
+ <div class="card arena-card">
+  <button onclick="goHome()">← Ana sayfa</button><div class="arena-heading"><span>🥊 EgeLingo Kelime Arenası</span><small>İlk doğru cevap 1 hasar verir!</small></div>
+  <div class="arena-unit-picker"><label for="arenaUnitSelect">📚 Oynanacak ünite</label><select id="arenaUnitSelect" onchange="renderBattleQuestion()"><option value="all">🎲 Tüm üniteler</option></select></div><div class="fighters"><div class="fighter" id="fighterOne"><div class="fighter-avatar">🦁</div><strong>ŞİMŞEK</strong><div class="health-track"><div id="healthOne" class="health-fill"></div></div><b id="healthOneText">10 / 10 CAN</b></div><div class="versus">VS</div><div class="fighter" id="fighterTwo"><div class="fighter-avatar">🐺</div><strong>GÖLGE</strong><div class="health-track"><div id="healthTwo" class="health-fill"></div></div><b id="healthTwoText">10 / 10 CAN</b></div></div>
+  <div id="arenaQuestion" class="arena-question">Hazır mısınız?</div><div id="arenaAnswers" class="arena-answers"></div><p id="arenaFeedback" class="arena-feedback">İki oyuncu da aynı soruyu görür. Doğru cevabı ilk seçen yumruk puanını alır!</p><button id="arenaNext" class="green hidden" onclick="nextBattleQuestion()">Sonraki raund →</button><button id="arenaRestart" class="green hidden" onclick="startBattle()">Yeniden oyna</button>
+ </div>
+</section>
+<section id="result" class="hidden">
+ <div class="card" style="text-align:center">
+  <div class="result-icon">🏆</div><div class="eyebrow" style="color:#239b5a">Görev tamamlandı</div>
+  <h1>Tebrikler!</h1><p id="resultMessage">Üniteyi tamamladın!</p>
+  <h2 id="resultXP" style="color:#239b5a">0 XP</h2>
+  <button class="green" onclick="openTab('lessons')">Ünite haritasına dön</button>
+  <button onclick="goHome()">Ana sayfa</button>
+ </div>
+</section>
+</main>
+<nav id="mainNav" class="hidden">
+ <button id="homeTab" class="active" onclick="openTab('home')">🏠 Ana Sayfa</button>
+ <button id="lessonsTab" onclick="openTab('lessons')">🗺️ Üniteler</button>
+ <button id="profileTab" onclick="openTab('profile')">👤 Profil</button>
+</nav>
+<footer>EgeLingo © 2026 · Öğren, oyna, geliş! 💚</footer>
+<aside id="soundDock" class="sound-dock" aria-label="Müzik ve ses paneli">
+ <div class="sound-dock-title">🎵 EgeLingo sesleri</div>
+ <div class="sound-row"><button id="lessonMusicToggle" type="button" class="sound-toggle" onclick="toggleLessonMusic()">▶ Ders müziği</button><button id="soundMuteToggle" type="button" class="sound-icon-btn" onclick="toggleAllSound()" aria-label="Sesleri kapat">🔊</button></div>
+ <label class="sound-volume">Ses seviyesi <input id="soundVolume" type="range" min="0" max="100" value="28" oninput="setSoundVolume(this.value)"></label>
+ <label class="sound-upload">🎧 Kendi müziğini seç <input id="customMusicFile" type="file" accept="audio/*"></label>
+ <small id="soundStatus">Derslerde sakin piyano ve ambient müzik</small>
+ <audio id="customMusicAudio" loop></audio>
+</aside>
+<div id="celebrationLayer" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// EgeLingo cloud account connection (public publishable key; protected by Supabase RLS)
+const SUPABASE_URL = "https://immqoifjrgvlxpprbrlx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qcz9BG1173ibOjpIHSaHLQ_n_HKGDF1";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let cloudUserId = null;
+function usernameEmail(username){return username.trim().toLowerCase()+"@users.egel ingo.com".replace(" ","");}
+const units=[
+ {name:"Friendship",tr:"Arkadaşlık",icon:"🤝",color:"#eaf8ee",questions:[
+  ["True friend","Gerçek arkadaş","Yabancı","Komşu"],["Invitation","Davet","Ödev","Hediye"],["Accept","Kabul etmek","Reddetmek","Unutmak"],["Honest","Dürüst","Tembel","Üzgün"],["Would you like to come?","Gelmek ister misin?","Nereye gidiyorsun?","Saat kaç?"]]},
+ {name:"Teen Life",tr:"Gençlik Hayatı",icon:"🎧",color:"#f1edff",questions:[
+  ["Free time","Boş zaman","Ders saati","Hafta sonu"],["Listen to music","Müzik dinlemek","Kitap okumak","Yemek yapmak"],["Prefer","Tercih etmek","Beklemek","Başlamak"],["Routine","Rutin","Macera","Davet"],["I am keen on music","Müziğe çok ilgi duyarım","Müzikten nefret ederim","Müzik çalıyorum"]]},
+ {name:"In the Kitchen",tr:"Mutfakta",icon:"🍳",color:"#fff3e5",questions:[
+  ["Chop","Doğramak","Karıştırmak","Kaynatmak"],["Boil","Kaynatmak","Kızartmak","Kesmek"],["Ingredients","Malzemeler","Tabaklar","Çatal bıçak"],["Add some salt","Biraz tuz ekle","Ocağı kapat","Suyu dök"],["Fry","Kızartmak","Dilimlemek","Servis etmek"]]},
+ {name:"On the Phone",tr:"Telefonda",icon:"📞",color:"#eaf4ff",questions:[
+  ["Hold on","Bekleyin","Güle güle","Merhaba"],["Available","Müsait","Meşgul","Geç"],["Hang up","Telefonu kapatmak","Aramak","Mesaj atmak"],["Leave a message","Mesaj bırakmak","Tekrar ara","Bekle"],["Can I speak to Ege?","Ege ile konuşabilir miyim?","Ege nerede yaşıyor?","Ege kaç yaşında?"]]},
+ {name:"The Internet",tr:"İnternet",icon:"🌐",color:"#e9f8fa",questions:[
+  ["Download","İndirmek","Yüklemek","Silmek"],["Search engine","Arama motoru","Sosyal medya","Şifre"],["Password","Şifre","Ekran","Bağlantı"],["Share","Paylaşmak","Kaydetmek","Aramak"],["Reliable","Güvenilir","Tehlikeli","Yavaş"]]},
+ {name:"Adventures",tr:"Maceralar",icon:"🧗",color:"#fff0ed",questions:[
+  ["Climb","Tırmanmak","Yüzmek","Koşmak"],["Camping","Kamp yapmak","Alışveriş","Bisiklet"],["Exciting","Heyecan verici","Sıkıcı","Kolay"],["Explore","Keşfetmek","Kaybetmek","Dinlenmek"],["I prefer rafting","Raftingi tercih ederim","Raftingden korkarım","Rafting yapamam"]]},
+ {name:"Tourism",tr:"Turizm",icon:"🧳",color:"#fff7df",questions:[
+  ["Accommodation","Konaklama","Ulaşım","Yemek"],["Sightseeing","Gezip görmek","Alışveriş yapmak","Dinlenmek"],["Ancient","Antik","Modern","Kalabalık"],["Souvenir","Hatıra eşyası","Bilet","Harita"],["Where can I visit?","Nereyi gezebilirim?","Nerede yemek yerim?","Nasıl giderim?"]]},
+ {name:"Chores",tr:"Ev İşleri",icon:"🧹",color:"#f1efff",questions:[
+  ["Do the ironing","Ütü yapmak","Bulaşık yıkamak","Çöp atmak"],["Vacuum the floor","Yeri süpürmek","Yemek pişirmek","Çamaşır asmak"],["Take out the garbage","Çöpü dışarı çıkarmak","Yatağı toplamak","Toz almak"],["Set the table","Masayı hazırlamak","Ütü yapmak","Evi boyamak"],["Tidy up","Toparlamak","Uyumak","Yüzmek"]]},
+ {name:"Science",tr:"Bilim",icon:"🔬",color:"#eaf5ff",questions:[
+  ["Experiment","Deney","Sonuç","Bilim insanı"],["Discover","Keşfetmek","Unutmak","Bozmak"],["Invention","Buluş","Gelenek","Seyahat"],["Research","Araştırma","Davet","Yarış"],["Scientist","Bilim insanı","Astronot","Mucit"]]},
+ {name:"Natural Forces",tr:"Doğal Afetler",icon:"🌪️",color:"#ffedf2",questions:[
+  ["Earthquake","Deprem","Sel","Kuraklık"],["Flood","Sel","Çığ","Yangın"],["Drought","Kuraklık","Fırtına","Deprem"],["Volcanic eruption","Volkanik patlama","Heyelan","Kasırga"],["Take precautions","Önlem almak","Yardım istemek","Dışarı çıkmak"]]}
+];
+
+const extraVocabulary = [[["Get along", "İyi geçinmek"], ["Close friend", "Yakın arkadaş"], ["Make a plan", "Plan yapmak"], ["Come over", "Bize gelmek"], ["Attend a party", "Partiye katılmak"], ["Busy", "Meşgul"], ["Excuse", "Mazeret"], ["Invitation", "Davet"], ["Keep a secret", "Sır saklamak"], ["Share", "Paylaşmak"], ["Reliable", "Güvenilir"], ["Kind", "Nazik"], ["Generous", "Cömert"], ["Helpful", "Yardımsever"], ["Thoughtful", "Düşünceli"], ["Selfish", "Bencil"], ["Jealous", "Kıskanç"], ["Friendship", "Arkadaşlık"], ["Spend time", "Zaman geçirmek"], ["Accept an offer", "Teklifi kabul etmek"], ["Turn down", "Geri çevirmek"], ["Make a decision", "Karar vermek"], ["Best buddy", "En iyi dost"], ["Have a picnic", "Piknik yapmak"], ["Organize", "Düzenlemek"], ["Event", "Etkinlik"], ["On time", "Zamanında"], ["Promise", "Söz vermek"], ["Invitation list", "Davetli listesi"], ["Get together", "Bir araya gelmek"], ["Feel excited", "Heyecanlı hissetmek"], ["Sorry, I can't", "Üzgünüm, gelemem"], ["That's great", "Bu harika"], ["Maybe next time", "Belki başka zaman"], ["Enjoy yourself", "İyi eğlenceler"]], [["Wake up", "Uyanmak"], ["Get dressed", "Giyinmek"], ["Have breakfast", "Kahvaltı yapmak"], ["Go jogging", "Koşuya çıkmak"], ["Play an instrument", "Enstrüman çalmak"], ["Read a book", "Kitap okumak"], ["Watch a movie", "Film izlemek"], ["Do exercise", "Egzersiz yapmak"], ["Go shopping", "Alışverişe gitmek"], ["Meet friends", "Arkadaşlarla buluşmak"], ["Surf the Internet", "İnternette gezinmek"], ["Play chess", "Satranç oynamak"], ["Go cycling", "Bisiklete binmek"], ["Take a nap", "Şekerleme yapmak"], ["Daily activity", "Günlük etkinlik"], ["At weekends", "Hafta sonları"], ["Once a week", "Haftada bir"], ["Twice a month", "Ayda iki kez"], ["Every day", "Her gün"], ["Never", "Asla"], ["Sometimes", "Bazen"], ["Often", "Sık sık"], ["Favorite", "En sevilen"], ["Horror movie", "Korku filmi"], ["Comedy", "Komedi"], ["Documentary", "Belgesel"], ["Pop music", "Pop müzik"], ["Classical music", "Klasik müzik"], ["Join a club", "Kulübe katılmak"], ["Go fishing", "Balık tutmaya gitmek"], ["Take photos", "Fotoğraf çekmek"], ["Collect stamps", "Pul biriktirmek"], ["Do karate", "Karate yapmak"], ["Prefer staying home", "Evde kalmayı tercih etmek"], ["Spend the evening", "Akşamı geçirmek"]], [["Peel", "Soymak"], ["Wash", "Yıkamak"], ["Bake", "Fırında pişirmek"], ["Grill", "Izgara yapmak"], ["Roast", "Fırında kızartmak"], ["Melt", "Eritmek"], ["Mix", "Karıştırmak"], ["Knead", "Yoğurmak"], ["Squeeze", "Sıkmak"], ["Spread", "Sürmek"], ["Measure", "Ölçmek"], ["Weigh", "Tartmak"], ["Add", "Eklemek"], ["Remove", "Çıkarmak"], ["Taste", "Tadına bakmak"], ["Delicious", "Lezzetli"], ["Bitter", "Acı"], ["Sweet", "Tatlı"], ["Sour", "Ekşi"], ["Spicy", "Baharatlı"], ["Salty", "Tuzlu"], ["Flour", "Un"], ["Sugar", "Şeker"], ["Butter", "Tereyağı"], ["Cheese", "Peynir"], ["Onion", "Soğan"], ["Garlic", "Sarımsak"], ["Carrot", "Havuç"], ["Cucumber", "Salatalık"], ["Tomato", "Domates"], ["Potato", "Patates"], ["Boiling point", "Kaynama noktası"], ["Kitchen tools", "Mutfak gereçleri"], ["Main course", "Ana yemek"], ["Preparation", "Hazırlık"]], [["Answer the phone", "Telefona cevap vermek"], ["Dial a number", "Numara çevirmek"], ["Miss a call", "Çağrıyı kaçırmak"], ["Busy signal", "Meşgul sinyali"], ["Phone conversation", "Telefon konuşması"], ["Make an appointment", "Randevu almak"], ["Leave your name", "Adını bırakmak"], ["Call later", "Daha sonra aramak"], ["Take a note", "Not almak"], ["Who's calling?", "Kim arıyor?"], ["Speaking", "Benim"], ["Just a moment", "Bir dakika"], ["Wrong person", "Yanlış kişi"], ["Get the message", "Mesajı almak"], ["Put the phone down", "Telefonu kapatmak"], ["Mobile phone", "Cep telefonu"], ["Landline", "Sabit telefon"], ["Voice message", "Sesli mesaj"], ["Contact", "İletişim kurmak"], ["Reach someone", "Birine ulaşmak"], ["Available", "Ulaşılabilir"], ["Unavailable", "Müsait değil"], ["Call again", "Tekrar aramak"], ["Phone number", "Telefon numarası"], ["Conversation", "Konuşma"], ["Introduce yourself", "Kendini tanıtmak"], ["Ask for", "Birini istemek"], ["Transfer the call", "Aramayı aktarmak"], ["Hold the line", "Hatta beklemek"], ["Speak clearly", "Açık konuşmak"], ["Leave a note", "Not bırakmak"], ["Return a call", "Geri aramak"], ["At the moment", "Şu anda"], ["May I ask who's calling?", "Kimin aradığını öğrenebilir miyim?"], ["I'll call you back", "Seni geri arayacağım"]], [["Website", "İnternet sitesi"], ["Web page", "Web sayfası"], ["Browser", "Tarayıcı"], ["Online", "Çevrim içi"], ["Offline", "Çevrim dışı"], ["Sign up", "Kayıt olmak"], ["Sign in", "Oturum açmak"], ["Username", "Kullanıcı adı"], ["Search", "Aramak"], ["Browse", "Göz atmak"], ["Link", "Bağlantı"], ["Click", "Tıklamak"], ["Update", "Güncellemek"], ["Delete", "Silmek"], ["Save", "Kaydetmek"], ["Print", "Yazdırmak"], ["Device", "Cihaz"], ["Keyboard", "Klavye"], ["Screen", "Ekran"], ["Internet connection", "İnternet bağlantısı"], ["Wi-Fi", "Kablosuz ağ"], ["Privacy", "Gizlilik"], ["Safe", "Güvenli"], ["Dangerous", "Tehlikeli"], ["Source", "Kaynak"], ["Information", "Bilgi"], ["Share a photo", "Fotoğraf paylaşmak"], ["Send an email", "E-posta göndermek"], ["Download a file", "Dosya indirmek"], ["Upload a photo", "Fotoğraf yüklemek"], ["Online shopping", "Çevrim içi alışveriş"], ["Video call", "Görüntülü arama"], ["Instant message", "Anlık mesaj"], ["Protect data", "Verileri korumak"], ["Internet user", "İnternet kullanıcısı"]], [["Go hiking", "Doğa yürüyüşüne çıkmak"], ["Go sailing", "Yelken yapmak"], ["Go skiing", "Kayak yapmak"], ["Go horseback riding", "Ata binmek"], ["Go kayaking", "Kano yapmak"], ["Bungee jumping", "Bungee jumping yapmak"], ["Paragliding", "Yamaç paraşütü"], ["Motor racing", "Motor yarışı"], ["Scary", "Korkutucu"], ["Dangerous", "Tehlikeli"], ["Safe", "Güvenli"], ["Unforgettable", "Unutulmaz"], ["Fantastic", "Harika"], ["Tiring", "Yorucu"], ["Enjoyable", "Keyifli"], ["Take a tour", "Tura çıkmak"], ["Travel abroad", "Yurt dışına seyahat etmek"], ["Visit a cave", "Mağara ziyaret etmek"], ["Ride a horse", "Ata binmek"], ["Cross a river", "Nehri geçmek"], ["Reach the top", "Zirveye ulaşmak"], ["Discover a place", "Bir yer keşfetmek"], ["Try something new", "Yeni bir şey denemek"], ["Be interested in", "İlgilenmek"], ["Be afraid of", "Korkmak"], ["Feel safe", "Güvende hissetmek"], ["Make a reservation", "Rezervasyon yapmak"], ["Outdoor sport", "Açık hava sporu"], ["Extreme sport", "Ekstrem spor"], ["Natural beauty", "Doğal güzellik"], ["Take a photograph", "Fotoğraf çekmek"], ["Travel experience", "Seyahat deneyimi"], ["Adrenaline", "Adrenalin"], ["Have fun", "Eğlenmek"], ["Take a break", "Mola vermek"]], [["Travel agency", "Seyahat acentesi"], ["Tourist", "Turist"], ["Museum", "Müze"], ["Castle", "Kale"], ["Palace", "Saray"], ["Mosque", "Cami"], ["Historical monument", "Tarihî anıt"], ["Beach", "Plaj"], ["Mountain", "Dağ"], ["Island", "Ada"], ["Capital city", "Başkent"], ["Famous for", "İle ünlü"], ["Traditional", "Geleneksel"], ["Modern", "Modern"], ["Crowded", "Kalabalık"], ["Peaceful", "Huzurlu"], ["Ticket", "Bilet"], ["Flight", "Uçuş"], ["Hotel", "Otel"], ["Hostel", "Pansiyon"], ["Single room", "Tek kişilik oda"], ["Reception", "Resepsiyon"], ["Check in", "Otele giriş yapmak"], ["Check out", "Otelden çıkış yapmak"], ["Luggage", "Bagaj"], ["Passport", "Pasaport"], ["Travel", "Seyahat"], ["Guided tour", "Rehberli tur"], ["Ferry", "Feribot"], ["Train station", "Tren istasyonu"], ["Airport", "Havalimanı"], ["Book a flight", "Uçak bileti ayırtmak"], ["Travel destination", "Seyahat noktası"], ["Local culture", "Yerel kültür"], ["Natural landscape", "Doğal manzara"]], [["Clean the windows", "Camları temizlemek"], ["Sweep the floor", "Yeri süpürmek"], ["Do the laundry", "Çamaşır yıkamak"], ["Hang out the washing", "Çamaşırları asmak"], ["Iron the clothes", "Kıyafetleri ütülemek"], ["Prepare breakfast", "Kahvaltı hazırlamak"], ["Walk the dog", "Köpeği gezdirmek"], ["Wash the car", "Arabayı yıkamak"], ["Clean the bathroom", "Banyoyu temizlemek"], ["Organize the wardrobe", "Gardırobu düzenlemek"], ["Empty the dishwasher", "Bulaşık makinesini boşaltmak"], ["Load the dishwasher", "Bulaşık makinesini doldurmak"], ["Do the shopping", "Alışveriş yapmak"], ["Pay the bills", "Faturaları ödemek"], ["Look after", "İlgilenmek"], ["Help out", "Yardım etmek"], ["Daily chore", "Günlük ev işi"], ["Housework", "Ev işi"], ["Responsibility", "Sorumluluk"], ["Fair", "Adil"], ["Unfair", "Adaletsiz"], ["Lazy", "Tembel"], ["Hard-working", "Çalışkan"], ["Once a day", "Günde bir kez"], ["Every other day", "İki günde bir"], ["At home", "Evde"], ["Before dinner", "Akşam yemeğinden önce"], ["After school", "Okuldan sonra"], ["Keep clean", "Temiz tutmak"], ["Put away", "Yerine koymak"], ["Pick up", "Toplamak"], ["Wash up", "Bulaşıkları yıkamak"], ["Help parents", "Anne babaya yardım etmek"], ["Share chores", "Ev işlerini paylaşmak"], ["Finish a task", "Bir işi bitirmek"]], [["Invent", "İcat etmek"], ["Invention", "Buluş"], ["Inventor", "Mucit"], ["Researcher", "Araştırmacı"], ["Astronomy", "Astronomi"], ["Physics", "Fizik"], ["Chemistry", "Kimya"], ["Biology", "Biyoloji"], ["Mathematics", "Matematik"], ["Microscope", "Mikroskop"], ["Telescope", "Teleskop"], ["Robot", "Robot"], ["Machine", "Makine"], ["Engine", "Motor"], ["Energy", "Enerji"], ["Force", "Kuvvet"], ["Gravity", "Yer çekimi"], ["Magnet", "Mıknatıs"], ["Magnetic", "Manyetik"], ["Solar system", "Güneş sistemi"], ["Satellite", "Uydu"], ["Galaxy", "Galaksi"], ["Universe", "Evren"], ["Fossil", "Fosil"], ["Observe", "Gözlemlemek"], ["Prove", "Kanıtlamak"], ["Test", "Test etmek"], ["Analyze", "Analiz etmek"], ["Result", "Sonuç"], ["Theory", "Teori"], ["Knowledge", "Bilgi"], ["Laboratory equipment", "Laboratuvar ekipmanı"], ["Scientific discovery", "Bilimsel keşif"], ["Make progress", "İlerleme kaydetmek"], ["Solve a problem", "Bir problemi çözmek"]], [["Storm", "Fırtına"], ["Thunderstorm", "Gök gürültülü fırtına"], ["Heavy rain", "Şiddetli yağmur"], ["Strong wind", "Kuvvetli rüzgâr"], ["Heatwave", "Sıcak hava dalgası"], ["Blizzard", "Kar fırtınası"], ["Disaster area", "Afet bölgesi"], ["Damage", "Hasar"], ["Destroy", "Yok etmek"], ["Rescue", "Kurtarmak"], ["Rescue team", "Kurtarma ekibi"], ["Survivor", "Hayatta kalan"], ["Warning", "Uyarı"], ["Weather forecast", "Hava tahmini"], ["Natural disaster", "Doğal afet"], ["Earth's surface", "Dünya yüzeyi"], ["Aftershock", "Artçı sarsıntı"], ["Magnitude", "Büyüklük"], ["Emergency", "Acil durum"], ["First aid", "İlk yardım"], ["Call for help", "Yardım çağırmak"], ["Move to a safe place", "Güvenli yere geçmek"], ["Stay indoors", "İçeride kalmak"], ["Turn off the gas", "Gazı kapatmak"], ["Prepare an emergency bag", "Acil durum çantası hazırlamak"], ["Follow instructions", "Talimatları takip etmek"], ["Avoid windows", "Pencerelerden uzak durmak"], ["Danger zone", "Tehlikeli bölge"], ["Safety rules", "Güvenlik kuralları"], ["Protect people", "İnsanları korumak"], ["Get injured", "Yaralanmak"], ["Lose homes", "Evlerini kaybetmek"], ["Cause damage", "Hasara yol açmak"], ["Weather condition", "Hava koşulu"], ["Prevent accidents", "Kazaları önlemek"]]];
+units.forEach((unit, unitIndex) => {
+  const items = extraVocabulary[unitIndex];
+  items.forEach((item, index) => {
+    const correct = item[1];
+    const wrong1 = items[(index + 7) % items.length][1];
+    const wrong2 = items[(index + 17) % items.length][1];
+    unit.questions.push([item[0], correct, wrong1, wrong2]);
+  });
+});
+
+// Canonical translation guard: this word must never inherit another question's answer.
+units.forEach(u=>u.questions.forEach(q=>{if(String(q[0]).trim().toLowerCase()==="honest"){q[1]="Dürüst";q[2]="Tembel";q[3]="Üzgün";}}));
+let accounts=JSON.parse(localStorage.getItem("egeAccounts")||"{}");
+let activeUser="";
+let xp=0,completedList=[],dailyCount=0,dailyDate="",currentUnit=0,current=0,answered=false,lessonXP=0,diamonds=0,streak=0,lastStudyDate="",correctRun=0,bestCorrectRun=0,ownedAvatars=["🦉"],activeAvatar="🦉",avatarAccessory="✨",avatarBg="mint",avatarFrame="#ffffff",avatarType="human",avatarDesign={type:"human",face:"👩",skin:"🏽",hair:"🦱",animal:"🦉",hat:"🎓",outfit:"👕",accessory:"✨"};
+const today=new Date().toDateString();
+let currentTheme=localStorage.getItem("egeTheme")||"mint";
+function setTheme(theme){
+ const palettes={mint:['#effaf4','radial-gradient(circle at 10% 10%,#b6f1d0 0,transparent 34%),linear-gradient(135deg,#f3fff8,#e8f4ff)'],ocean:['#eaf7ff','radial-gradient(circle at 10% 10%,#8be0f2 0,transparent 35%),linear-gradient(135deg,#eafaff,#dce8ff)'],sunset:['#fff1e9','radial-gradient(circle at 10% 10%,#ffc77d 0,transparent 35%),linear-gradient(135deg,#fff5df,#ffe3ed)'],forest:['#eaf8ef','radial-gradient(circle at 10% 10%,#8fe0a8 0,transparent 35%),linear-gradient(135deg,#f0fff3,#d9f1df)'],galaxy:['#191633','radial-gradient(circle at 12% 10%,#7856bb 0,transparent 38%),linear-gradient(135deg,#17152f,#29204d)']};
+ if(!palettes[theme])theme='mint';currentTheme=theme;document.body.dataset.theme=theme;document.body.style.setProperty('background-color',palettes[theme][0],'important');document.body.style.setProperty('background-image',palettes[theme][1],'important');document.body.style.setProperty('background-attachment','fixed','important');localStorage.setItem('egeTheme',theme);if(activeUser&&accounts[activeUser]){accounts[activeUser].theme=theme;persistAccounts();}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme));
+}
+function persistAccounts(){localStorage.setItem("egeAccounts",JSON.stringify(accounts));}
+function loadUser(name){
+ activeUser=name;const a=accounts[name];setTheme(localStorage.getItem("egeTheme")||a.theme||"mint");xp=Number(a.xp||0);completedList=a.completed||[];dailyCount=Number(a.dailyCount||0);dailyDate=a.dailyDate||"";diamonds=Number(a.diamonds||0);streak=Number(a.streak||0);lastStudyDate=a.lastStudyDate||"";correctRun=0;bestCorrectRun=Number(a.bestCorrectRun||0);ownedAvatars=a.ownedAvatars||["🦉"];activeAvatar=a.activeAvatar||"🦉";avatarAccessory=a.avatarAccessory??"✨";avatarBg=a.avatarBg||"mint";avatarFrame=a.avatarFrame||"#ffffff";avatarDesign=a.avatarDesign||avatarDesign;avatarType=avatarDesign.type||"human";
+ if(dailyDate!==today){dailyCount=0;dailyDate=today;}
+ document.getElementById("username").textContent=name;
+ const photoEl=document.getElementById("profilePhoto");photoEl.src=a.photo||"";photoEl.style.display=a.photo?"block":"none";document.getElementById("avatarFallback").innerHTML=avatarMarkup(avatarDesign);document.getElementById("avatarFallback").style.cssText="position:static;display:inline-flex;width:124px;height:124px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(145deg,#b8f3d0,#8ed7ff);border:5px solid #b9efca;";
+ document.getElementById("animalChoice").value=activeAvatar;document.getElementById("avatarAccessory").value=avatarAccessory;document.getElementById("avatarBg").value=avatarBg;document.getElementById("avatarFrame").value=avatarFrame;
+ document.getElementById("humanFace").value=avatarDesign.face||"👩";document.getElementById("skinTone").value=avatarDesign.skin||"🏽";document.getElementById("hairStyle").value=avatarDesign.hair||"🦱";document.getElementById("avatarHat").value=avatarDesign.hat??"🎓";document.getElementById("avatarOutfit").value=avatarDesign.outfit||"👕";document.getElementById("avatarType");setAvatarType(avatarType);customizeAvatar();
+ save();updateUI();
+}
+function save(){
+ if(!activeUser)return;
+ const record={...(accounts[activeUser]||{}),xp,completed:completedList,dailyCount,dailyDate:today,diamonds,streak,lastStudyDate,bestCorrectRun,ownedAvatars,activeAvatar,avatarAccessory,avatarBg,avatarFrame,avatarDesign};
+ accounts[activeUser]=record;persistAccounts();
+ if(cloudUserId){
+  const avatar={ownedAvatars,activeAvatar,avatarAccessory,avatarBg,avatarFrame,avatarDesign,photo:record.photo||""};
+  supabaseClient.from("profiles").update({username:activeUser,xp,diamonds,streak,daily_count:dailyCount,completed_units:completedList,avatar,theme:currentTheme,updated_at:new Date().toISOString()}).eq("id",cloudUserId).then(({error})=>{if(error)console.error("EgeLingo cloud save:",error.message);});
+ }
+}
+function welcomeSound(){
+ // Konuşma yerine kısa, yumuşak ve melodik bir karşılama jingle'ı.
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();if(c.state==="suspended")c.resume();const t=c.currentTime;
+ const notes=[659.25,783.99,987.77,783.99,1046.5,1318.5];
+ notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),at=t+i*.16;o.type="sine";o.frequency.setValueAtTime(f,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.075,at+.035);g.gain.exponentialRampToValueAtTime(.0001,at+.42);o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+.44);});
+ setTimeout(()=>c.close(),1600);
+ }catch(e){}
+}
+async function registerUser(){
+ const name=document.getElementById("authName").value.trim(),pass=document.getElementById("authPassword").value,msg=document.getElementById("authMessage");
+ const clean=name.toLowerCase();
+ if(!/^[a-z0-9_]{3,20}$/.test(clean)||pass.length<6){msg.textContent="Kullanıcı adı 3-20 karakter olmalı (İngilizce harf, rakam, _); şifre en az 6 karakter olmalı.";return;}
+ msg.textContent="Hesabın oluşturuluyor…";
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({email:usernameEmail(clean),password:pass,options:{data:{username:clean}}});
+  if(error)throw error;
+  if(!data.user)throw new Error("Hesap oluşturulamadı. Tekrar dene.");
+  if(!data.session){msg.textContent="Kayıt alındı. Giriş yapabilmek için e-posta doğrulaması kapalı olmalı; Supabase ayarını kontrol edelim.";return;}
+  cloudUserId=data.user.id;
+  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("*").eq("id",cloudUserId).single();
+  if(profileError)throw profileError;
+  accounts[clean]={xp:profile.xp||0,completed:profile.completed_units||[],dailyCount:profile.daily_count||0,dailyDate:today,diamonds:profile.diamonds||0,streak:profile.streak||0,lastStudyDate:"",bestCorrectRun:0,ownedAvatars:["🦉"],activeAvatar:"🦉",avatarDesign:profile.avatar||{...avatarDesign}};
+  loadUser(clean);welcomeSound();startApp();
+ }catch(e){msg.textContent=e.message||"Kayıt sırasında bir hata oluştu.";}
+}
+async function loginUser(){
+ const name=document.getElementById("authName").value.trim().toLowerCase(),pass=document.getElementById("authPassword").value,msg=document.getElementById("authMessage");
+ if(!/^[a-z0-9_]{3,20}$/.test(name)||!pass){msg.textContent="Kullanıcı adını ve şifreni kontrol et.";return;}
+ msg.textContent="Giriş yapılıyor…";
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email:usernameEmail(name),password:pass});
+  if(error)throw error;
+  cloudUserId=data.user.id;
+  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("*").eq("id",cloudUserId).single();
+  if(profileError)throw profileError;
+  const av=profile.avatar||{};
+  accounts[name]={xp:profile.xp||0,completed:profile.completed_units||[],dailyCount:profile.daily_count||0,dailyDate:today,diamonds:profile.diamonds||0,streak:profile.streak||0,lastStudyDate:"",bestCorrectRun:0,ownedAvatars:av.ownedAvatars||["🦉"],activeAvatar:av.activeAvatar||"🦉",avatarAccessory:av.avatarAccessory||"✨",avatarBg:av.avatarBg||"mint",avatarFrame:av.avatarFrame||"#ffffff",avatarDesign:av.avatarDesign||{...avatarDesign},photo:av.photo||"",theme:profile.theme||"mint"};
+  loadUser(name);welcomeSound();startApp();
+ }catch(e){msg.textContent=e.message||"Giriş yapılamadı. Bilgilerini kontrol et.";}
+}
+function logoutUser(){stopCrowdSound();stopLessonMusic();supabaseClient.auth.signOut();cloudUserId=null;activeUser="";document.getElementById("mainNav").classList.add("hidden");showScreen("welcome");document.getElementById("authPassword").value="";}
+function showScreen(id){["welcome","home","lessons","profile","quiz","result","battle"].forEach(s=>{const el=document.getElementById(s);if(el)el.classList.toggle("hidden",s!==id);});}
+function openTab(tab){showScreen(tab);["home","lessons","profile"].forEach(n=>document.getElementById(n+"Tab").classList.toggle("active",n===tab));updateUI();}
+function goHome(){stopCrowdSound();stopLessonMusic();openTab("home");}
+function startApp(){document.getElementById("mainNav").classList.remove("hidden");openTab("home");}
+function levelInfo(){let levels=["Çaylak","Kaşif","Dil Avcısı","Usta","EgeLingo Efsanesi"];let idx=Math.min(4,Math.floor(xp/100));return {name:levels[idx],progress:idx===4?100:xp%100,next:idx===4?"MAX":(xp%100)+" / 100 XP"};}
+function makeUnitCard(u,i){let done=completedList.includes(i);return `<div class="path-stop"><button class="path-node ${done?"done":""}" onclick="startLesson(${i})"><span class="node-icon">${done?"⭐":u.icon}</span><span><strong>${i+1}. ${u.name}</strong><small>${done?"Tamamlandı · Tekrar et":"Derse başla · "+u.questions.length+" soru"}</small></span></button></div>`;}
+function renderLearningPath(){const html=units.map((u,i)=>makeUnitCard(u,i)).join()+`<div class="path-finish">🏆 EgeLingo Ustalık Kapısı</div>`;document.getElementById("homeUnits").innerHTML=html;document.getElementById("allUnits").innerHTML=html;}
+function evaluateMissions(){if(!activeUser)return;const a=accounts[activeUser];if(a.missionDate!==today){a.missionDate=today;a.missionXP=0;a.missionLessonDone=false;a.missionClaims=[];}a.missionClaims=a.missionClaims||[];const checks=[{id:"q5",done:dailyCount>=5,reward:5},{id:"xp30",done:(a.missionXP||0)>=30,reward:5},{id:"lesson",done:!!a.missionLessonDone,reward:10}];checks.forEach(m=>{if(m.done&&!a.missionClaims.includes(m.id)){diamonds+=m.reward;a.missionClaims.push(m.id);}});}
+function updateUI(){
+ document.getElementById("xp").textContent=xp;document.getElementById("homeXP").textContent=xp;document.getElementById("profileXP").textContent=xp;document.getElementById("diamonds").textContent=diamonds;document.getElementById("profileDiamonds").textContent=diamonds;document.getElementById("shopDiamonds").textContent=diamonds;document.getElementById("streakCount").textContent=streak;const cr=document.getElementById("correctRun");if(cr)cr.textContent=correctRun+" 🔥";const setH=(id,val)=>{const e=document.getElementById(id);if(e)e.style.height=Math.max(5,Math.min(100,val))+"%";};setH("chartXP",xp%501/5);setH("chartDiamonds",diamonds%101);setH("chartUnits",completedList.length*10);
+ document.getElementById("completed").textContent=completedList.length;document.getElementById("homeCompleted").textContent=completedList.length;
+ document.getElementById("dailyCount").textContent=Math.min(dailyCount,5)+" / 5";
+ 
+ const ranks=[
+  {name:"🥉 Bronz",min:0,max:100},
+  {name:"🥈 Gümüş",min:100,max:250},
+  {name:"🥇 Altın",min:250,max:450},
+  {name:"💎 Platin",min:450,max:700},
+  {name:"💠 Elmas",min:700,max:1000},
+  {name:"👑 Efsane",min:1000,max:1500},
+  {name:"🌟 Şampiyon",min:1500,max:2000}
+ ];
+ let ri=ranks.findIndex((r,i)=>xp>=r.min&&(i===ranks.length-1||xp<ranks[i+1].min));
+ if(ri<0)ri=ranks.length-1;
+ let rank=ranks[ri],next=ranks[ri+1];
+ document.getElementById("rankName").textContent=rank.name;
+ document.getElementById("rankBar").style.width=next?Math.min(100,(xp-rank.min)/(next.min-rank.min)*100)+"%":"100%";
+ document.getElementById("rankText").textContent=next?(next.min-xp)+" XP sonra "+next.name+" rütbesi!":"En yüksek rütbedesin!";
+
+ let l=levelInfo();document.getElementById("levelName").textContent=l.name;document.getElementById("levelXP").textContent=l.next;document.getElementById("levelBar").style.width=l.progress+"%";
+ const missions=[{id:"q5",icon:"📘",name:"5 soru çöz",desc:"Bugün 5 soruyu tamamla",done:dailyCount>=5,reward:5},{id:"xp30",icon:"⭐",name:"30 XP kazan",desc:"Bugün 30 XP topla",done:(accounts[activeUser]?.missionXP||0)>=30,reward:5},{id:"lesson",icon:"🏁",name:"Bir üniteyi bitir",desc:"Bir dersin sonuna ulaş",done:!!(accounts[activeUser]?.missionLessonDone),reward:10}];
+ document.getElementById("missionProgress").textContent=missions.filter(m=>m.done).length+"/3";
+ document.getElementById("missions").innerHTML=missions.map(m=>`<div class="mission"><span class="mission-icon">${m.icon}</span><div><strong>${m.name}</strong><small>${m.desc}</small></div><b>${m.done?"✓ Tamam":"💎 "+m.reward}</b></div>`).join("");
+ renderAvatarShop();
+ document.getElementById("homeUnits").innerHTML=units.slice(0,4).map((u,i)=>makeUnitCard(u,i)).join("")+`<div class="path-finish">🗺️ Devamı için tüm üniteleri aç</div>`;
+ document.getElementById("allUnits").innerHTML=units.map((u,i)=>makeUnitCard(u,i)).join("")+`<div class="path-finish">🏆 EgeLingo Ustalık Kapısı</div>`;
+ let badges=[];if(xp>=10)badges.push("⭐ İlk 10 XP");if(completedList.length>=1)badges.push("🏆 İlk ünite");if(completedList.length>=5)badges.push("🔥 Azimli öğrenci");if(completedList.length===10)badges.push("👑 Ünite efsanesi");
+ document.getElementById("badgeCount").textContent=badges.length;document.getElementById("badges").innerHTML=badges.length?badges.map(b=>`<span class="badge-item">${b}</span>`).join(""):'<span style="color:#71809a">İlk dersini tamamla, ilk rozetini kazan!</span>';
+}
+function playCelebration(kind="correct"){
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();
+  const now=ctx.currentTime;const notes=kind==="finish"?[523.25,659.25,783.99,1046.5]:[659.25,783.99,987.77];
+  notes.forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(hz,now+i*.085);gain.gain.setValueAtTime(.0001,now+i*.085);gain.gain.exponentialRampToValueAtTime(kind==="finish"?.16:.10,now+i*.085+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.085+.34);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.085);osc.stop(now+i*.085+.36);});
+  // Soft celebratory pop, generated locally (no downloaded sound files).
+  const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.12),ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),pop=ctx.createGain();noise.buffer=buffer;filter.type="lowpass";filter.frequency.value=kind==="finish"?1500:1100;pop.gain.setValueAtTime(.0001,now);pop.gain.exponentialRampToValueAtTime(.12,now+.008);pop.gain.exponentialRampToValueAtTime(.0001,now+.13);noise.connect(filter);filter.connect(pop);pop.connect(ctx.destination);noise.start(now);noise.stop(now+.13);
+  setTimeout(()=>ctx.close(),1200);
+ }catch(e){}
+}
+function celebrate(kind="correct"){
+ playCelebration(kind);const layer=document.getElementById("celebrationLayer");if(!layer)return;layer.innerHTML="";const count=kind==="finish"?90:38;const colors=["#45c77a","#ffd45c","#8b75ef","#ff8ca8","#55c7ef"];
+ for(let i=0;i<count;i++){const bit=document.createElement("i");bit.className="confetti-piece";bit.style.left=Math.random()*100+"%";bit.style.background=colors[i%colors.length];bit.style.setProperty("--drift",(Math.random()*220-110)+"px");bit.style.animationDelay=(Math.random()*.35)+"s";bit.style.transform="rotate("+(Math.random()*180)+"deg)";layer.appendChild(bit);}setTimeout(()=>layer.innerHTML="",2300);
+}
+function setAvatarType(type){
+ avatarType=type;document.getElementById("humanTab").classList.toggle("active",type==="human");document.getElementById("animalTab").classList.toggle("active",type==="animal");
+ ["humanFaceLabel","skinLabel","hairLabel"].forEach(id=>document.getElementById(id).classList.toggle("hidden",type!=="human"));document.getElementById("animalLabel").classList.toggle("hidden",type!=="animal");customizeAvatar();
+}
+function avatarMarkup(d){
+ const animal=d.type==="animal", outfit=d.outfit||"👕", hat=d.hat||"", accessory=d.accessory||"";
+ const skinMap={"🏻":"#f6d4bd","🏼":"#e9b995","🏽":"#c98762","🏾":"#985d43","🏿":"#613b31"};
+ const skin=animal?"#d88b43":(skinMap[d.skin||"🏽"]||"#c98762");
+ const hairColor=d.hair==="🦰"?"#bd5738":d.hair==="🦳"?"#aeb6c7":d.hair==="💇"?"#6b3d2e":d.hair==="🦲"?"transparent":"#3b2936";
+ const hairShape=d.hair==="🦱"||d.hair==="🧑‍🦱"?`<path d="M65 112Q48 50 83 48Q89 22 111 43Q130 20 147 44Q183 34 177 111Q158 78 143 76Q104 87 65 112Z" fill="${hairColor}"/><g fill="${hairColor}"><circle cx="76" cy="57" r="13"/><circle cx="96" cy="43" r="14"/><circle cx="119" cy="40" r="14"/><circle cx="143" cy="46" r="14"/><circle cx="163" cy="58" r="13"/></g>`:d.hair==="💇"?`<path d="M65 116Q48 35 120 37Q191 38 175 118L180 250Q164 270 157 235L159 86Q120 66 81 88L82 237Q68 267 59 246Z" fill="${hairColor}"/><path d="M70 105Q83 73 117 76Q151 72 170 105Q140 91 120 94Q91 92 70 105Z" fill="${hairColor}"/>`:d.hair==="🦲"?``:`<path d="M66 111Q53 39 119 42Q188 38 175 111Q159 78 143 75Q105 88 66 111Z" fill="${hairColor}"/><path d="M69 91Q61 125 74 150M171 91Q179 125 166 150" stroke="${hairColor}" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+ const female=d.face==="👩", male=d.face==="👨";
+ const humanFaceShape=female?`<path class="face-skin" d="M120 49 C151 49 176 73 174 117 C172 158 151 181 120 181 C89 181 68 158 66 117 C64 73 89 49 120 49Z" fill="${skin}"/>`:
+ male?`<path class="face-skin" d="M120 49 C153 49 174 73 173 113 L165 151 Q150 181 120 184 Q90 181 75 151 L67 113 C66 73 87 49 120 49Z" fill="${skin}"/>`:
+ `<ellipse class="face-skin" cx="120" cy="116" rx="54" ry="66" fill="${skin}"/>`;
+ const head=animal?`<ellipse cx="120" cy="112" rx="58" ry="62" fill="${d.animal==="🐼"?'#292929':d.animal==="🦉"?'#9a7048':d.animal==="🐸"?'#62bb65':'#d88b43'}"/><ellipse cx="120" cy="132" rx="38" ry="29" fill="#fff0d8"/><ellipse class="eye" cx="99" cy="111" rx="7" ry="9"/><ellipse class="eye" cx="141" cy="111" rx="7" ry="9"/><path d="M112 139 Q120 146 128 139" class="smile"/>`:
+ `<ellipse cx="65" cy="121" rx="9" ry="17" fill="${skin}"/><ellipse cx="175" cy="121" rx="9" ry="17" fill="${skin}"/>${humanFaceShape}${hairShape}<path class="brow" d="${female?'M88 104q12-10 23-2 M129 102q12-8 23 2':'M88 105q12-8 23 0 M129 105q12-8 23 0'}"/><ellipse class="eye" cx="101" cy="119" rx="${female?5:6}" ry="${female?7:6}"/><ellipse class="eye" cx="139" cy="119" rx="${female?5:6}" ry="${female?7:6}"/>${female?`<path d="M95 112l-5-5m12 4-2-6m34 7 2-6m4 7 5-5" stroke="#30243a" stroke-width="2" stroke-linecap="round"/>`:''}<path d="M120 122l-4 17q4 4 8 0" stroke="#a66b59" stroke-width="2" fill="none"/><path class="smile" d="${female?'M106 153 Q120 166 134 153':'M108 154 Q120 161 132 154'}"/>${male?`<path d="M88 151q-2 25 32 29 34-4 32-29" fill="#6d4938" opacity=".0"/>`:''}`;
+ const hatSvg=hat?`<path d="M70 53 Q120 5 170 53 L165 69 Q120 55 75 69Z" fill="${hat==="👑"?'#f3c64e':hat==="🎓"?'#35334f':'#7056c9'}" stroke="#fff" stroke-width="3"/><path d="M51 68 Q120 55 189 68 L182 80 Q120 73 58 80Z" fill="${hat==="🎓"?'#25243b':'#4a3799'}"/>` : "";
+ let torso=`<path d="M82 190 Q120 174 158 190 L174 320 Q120 344 66 320Z" fill="#48b879" stroke="#fff" stroke-width="4"/>`;
+ if(outfit==="🧥") torso=`<path d="M82 190 Q120 174 158 190 L174 320 L66 320Z" fill="#405b9b" stroke="#fff" stroke-width="4"/><path d="M120 190v133 M95 198l25 30 25-30" stroke="#dce7ff" stroke-width="5" fill="none"/>`;
+ if(outfit==="👔") torso=`<path d="M82 190 Q120 174 158 190 L174 320 L66 320Z" fill="#6d5acb" stroke="#fff" stroke-width="4"/><path d="M105 190l15 23 15-23 8 130h-46Z" fill="#fff"/><path d="M120 213l-10 15 10 13 10-13Z" fill="#e34c5b"/>`;
+ if(outfit==="👗") torso=`<path d="M82 190 Q120 174 158 190 L180 337 Q120 357 60 337Z" fill="#e66d9c" stroke="#fff" stroke-width="4"/><path d="M72 280h96" stroke="#fff8" stroke-width="5"/>`;
+ if(outfit==="🥋") torso=`<path d="M82 190 Q120 174 158 190 L174 320 L66 320Z" fill="#f0f2f7" stroke="#b8c1d4" stroke-width="4"/><path d="M94 190l26 42 26-42 M120 232v90" stroke="#6d5acb" stroke-width="5" fill="none"/>`;
+ if(outfit==="🦺") torso=`<path d="M82 190 Q120 174 158 190 L174 320 L66 320Z" fill="#f0a52f" stroke="#fff" stroke-width="4"/><path d="M100 190l20 42 20-42 M120 232v88" stroke="#fff" stroke-width="7" fill="none"/>`;
+ if(outfit==="🏅SERİ") torso=`<path d="M82 190 Q120 174 158 190 L174 320 L66 320Z" fill="#f3c64e" stroke="#fff" stroke-width="4"/><text x="120" y="267" text-anchor="middle" font-size="11" font-weight="900" fill="#624800">SERİSİ &amp;</text><text x="120" y="282" text-anchor="middle" font-size="11" font-weight="900" fill="#624800">BAŞARILAR</text>`;
+ const accessorySvg=accessory==="🕶️"?`<path d="M78 111h38l-4 15q-15 8-29-1z M124 111h38l-4 15q-15 8-29-1z" fill="#25283b" stroke="#fff" stroke-width="3"/>`:accessory==="🎧"?`<path d="M62 122 Q48 42 120 42 Q192 42 178 122" stroke="#5a4bd1" stroke-width="11" fill="none"/><rect x="52" y="114" width="18" height="38" rx="8" fill="#8b75ef"/><rect x="170" y="114" width="18" height="38" rx="8" fill="#8b75ef"/>`:"";
+ return `<svg class="avatar-full-svg" viewBox="0 0 240 420" role="img" aria-label="Özelleştirilmiş tam boy karakter" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="399" rx="72" ry="11" fill="#34415c" opacity=".18"/><path d="M91 320h28v67H91z M123 320h28v67h-28z" fill="#34466f" stroke="#fff" stroke-width="3"/><path d="M87 385h35v15H78q-8-8 9-15 M124 385h36q15 7 7 15h-43Z" fill="#252d49"/><path d="M82 198 Q48 212 49 270 L68 280 94 220 M158 198 Q192 212 191 270 L172 280 146 220" fill="${skin}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>${torso}<path d="M94 181h52v25H94z" fill="${skin}"/>${head}${hatSvg}${accessorySvg}</svg>`;
+}
+function currentAvatarDesign(){return {type:avatarType,face:document.getElementById("humanFace").value,skin:document.getElementById("skinTone").value,hair:document.getElementById("hairStyle").value,animal:document.getElementById("animalChoice").value,hat:document.getElementById("avatarHat").value,outfit:document.getElementById("avatarOutfit").value,accessory:document.getElementById("avatarAccessory").value};}
+function customizeAvatar(){
+ const d=currentAvatarDesign(),bg=document.getElementById("avatarBg").value,frame=document.getElementById("avatarFrame").value,stage=document.getElementById("avatarStage");
+ document.getElementById("studioAvatar").innerHTML=avatarMarkup(d);
+ const backgrounds={mint:"linear-gradient(145deg,#b8f3d0,#8ed7ff)",sky:"linear-gradient(145deg,#a6d9ff,#d8c9ff)",sunset:"linear-gradient(145deg,#ffc58d,#ff9fbd)",berry:"linear-gradient(145deg,#c8b5ff,#f0b6e8)",gold:"linear-gradient(145deg,#ffe68a,#ffbd68)"};stage.style.background=backgrounds[bg];stage.style.boxShadow="inset 0 0 0 6px "+frame+",0 12px 28px #27345a22";
+}
+function saveDesignedAvatar(){avatarDesign=currentAvatarDesign();avatarType=avatarDesign.type;activeAvatar=avatarType==="animal"?avatarDesign.animal:avatarDesign.face;avatarAccessory=avatarDesign.accessory;avatarBg=document.getElementById("avatarBg").value;avatarFrame=document.getElementById("avatarFrame").value;ownedAvatars=[...new Set([...ownedAvatars,activeAvatar])];document.getElementById("avatarFallback").innerHTML=avatarMarkup(avatarDesign);document.getElementById("avatarFallback").style.display="inline-flex";document.getElementById("profilePhoto").style.display="none";customizeAvatar();save();updateUI();celebrate("correct");}
+
+function startLesson(i){stopCrowdSound();currentUnit=i;current=0;lessonXP=0;showScreen("quiz");if(lessonMusicEnabled)startLessonMusic();document.getElementById("quizUnitTitle").textContent=units[i].icon+" "+units[i].name;showQuestion();}
+function showQuestion(){
+ answered=false;let q=units[currentUnit].questions[current],mode=current%6;window.currentCorrect=q[1];
+ document.getElementById("number").textContent=(current+1)+" / "+units[currentUnit].questions.length;
+ document.getElementById("quizBar").style.width=(current/units[currentUnit].questions.length*100)+"%";
+ document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");
+ const answers=document.getElementById("answers");answers.className="answer-grid";
+ if(mode===4){
+  document.getElementById("word").textContent="🔗 Eşleştirme";
+  document.getElementById("questionHint").textContent="İngilizce kelimeyi doğru Türkçe anlamıyla eşleştir.";
+  const group=units[currentUnit].questions.slice(current-4,current).slice(0,4);
+  const left=group.map((x,i)=>({v:x[0],i})),right=group.map((x,i)=>({v:x[1],i})).sort(()=>Math.random()-.5);
+  window.matchState={group,left,right,selected:null,done:[],errors:0};
+  answers.className="match-grid";
+  answers.innerHTML=left.map(x=>`<button data-side="l" data-i="${x.i}" onclick="pickMatch('l',${x.i})">${x.v}</button>`).join("")+right.map(x=>`<button data-side="r" data-i="${x.i}" onclick="pickMatch('r',${x.i})">${x.v}</button>`).join("");
+ }else if(mode===2){
+  const isTrue=Math.random()>.5,shown=isTrue?q[1]:q[2];window.currentCorrect=isTrue?"Doğru":"Yanlış";
+  document.getElementById("word").textContent="🧐 "+q[0];document.getElementById("questionHint").textContent='“'+shown+'” bu kelimenin doğru anlamı mı?';
+  answers.innerHTML=['Doğru','Yanlış'].map(a=>`<button onclick='checkAnswer(${JSON.stringify(a)})'>${a==='Doğru'?'✅':'❌'} ${a}</button>`).join("");
+ }else if(mode===3){
+  document.getElementById("word").textContent=q[0]+" _____";
+  document.getElementById("questionHint").textContent="Boşluğu doğru Türkçe anlamla tamamla (cevabı yaz).";
+  answers.innerHTML=`<input id="typedAnswer" placeholder="Türkçe anlamı yaz" style="padding:14px;border:2px solid #e8ecf7;border-radius:12px;font-size:16px"><button class="answer-accept" onclick="checkAnswer(document.getElementById('typedAnswer').value.trim())">ACCEPT</button>`;
+ }else if(mode===5){
+  window.currentCorrect=q[0];document.getElementById("word").textContent="🔤 "+q[0].split("").reverse().join(" · ");document.getElementById("questionHint").textContent="Harfleri birleştirip doğru İngilizce kelimeyi yaz.";
+  answers.innerHTML=`<input id="typedAnswer" placeholder="İngilizce kelimeyi yaz" style="padding:14px;border:2px solid #e8ecf7;border-radius:12px;font-size:16px"><button class="answer-accept" onclick="checkAnswer(document.getElementById('typedAnswer').value.trim())">ACCEPT</button>`;
+ }else{
+  document.getElementById("word").textContent=mode===1?"🧠 "+q[1]:q[0];
+  document.getElementById("questionHint").textContent=mode===1?"Bu Türkçe kelimenin İngilizcesini seç:":"Doğru Türkçe anlamı seç:";
+  let choices=mode===1?[q[0],units[currentUnit].questions[(current+3)%units[currentUnit].questions.length][0],units[currentUnit].questions[(current+7)%units[currentUnit].questions.length][0]]:[q[1],q[2],q[3]];
+  window.currentCorrect=mode===1?q[0]:q[1];
+  answers.innerHTML=choices.sort(()=>Math.random()-.5).map(a=>`<button onclick='checkAnswer(${JSON.stringify(a)})'>${a}</button>`).join("");
+ }
+}
+function pickMatch(side,index){
+ const st=window.matchState;if(!st||answered)return;
+ if(side==="l"){st.selected=index;document.querySelectorAll('#answers button[data-side="l"]').forEach(b=>b.classList.toggle("picked",Number(b.dataset.i)===index));return;}
+ if(st.selected===null)return;
+ const left=st.selected,right=index,ok=left===right;
+ if(ok){correctRun++;bestCorrectRun=Math.max(bestCorrectRun,correctRun);updateStreak();st.done.push(left);document.querySelectorAll(`#answers button[data-i="${left}"]`).forEach(b=>{b.classList.add("matched");b.disabled=true;});}
+ else{st.errors++;correctRun=0;document.getElementById("feedback").textContent="Tekrar dene! Eşleşme doğru değil.";}
+ st.selected=null;document.querySelectorAll('#answers button').forEach(b=>b.classList.remove("picked"));
+ if(st.done.length===st.group.length){
+  answered=true;const earned=Math.max(10,40-st.errors*5);xp+=earned;lessonXP+=earned;diamonds+=2;dailyCount+=st.group.length;document.getElementById("feedback").textContent="🎉 MUHTEŞEM! Tüm eşleşmeler doğru! +"+earned+" XP · 💎 +2";document.getElementById("feedback").className="feedback good";celebrate("correct");evaluateMissions();save();updateUI();document.getElementById("next").classList.remove("hidden");
+ }
+}
+function updateStreak(){const d=new Date();const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(lastStudyDate!==key){const prev=new Date(d);prev.setDate(prev.getDate()-1);const prevKey=prev.getFullYear()+"-"+String(prev.getMonth()+1).padStart(2,"0")+"-"+String(prev.getDate()).padStart(2,"0");streak=lastStudyDate===prevKey?streak+1:1;lastStudyDate=key;}}
+function checkAnswer(selected){
+ if(answered)return;answered=true;
+ const q=units[currentUnit].questions[current];const correct=(window.currentCorrect||q[1]);window.currentCorrect=correct;const ok=String(selected).toLocaleLowerCase("tr-TR")===String(correct).toLocaleLowerCase("tr-TR");
+ if(ok){correctRun++;bestCorrectRun=Math.max(bestCorrectRun,correctRun);updateStreak();xp+=10;lessonXP+=10;diamonds+=1;dailyCount++;accounts[activeUser].missionXP=(accounts[activeUser].missionXP||0)+10;document.getElementById("feedback").textContent="🌟 AFERİN! Harika cevap! +10 XP · 💎 +1";document.getElementById("feedback").className="feedback good";celebrate("correct");}
+ else{correctRun=0;document.getElementById("feedback").textContent="💪 Canın sağ olsun! Doğru cevap: "+correct;document.getElementById("feedback").className="feedback bad";}
+ evaluateMissions();save();updateUI();
+ document.querySelectorAll("#answers button").forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct)b.classList.add("correct");else if(b.textContent.trim()===String(selected).trim())b.classList.add("wrong");});
+ const typed=document.getElementById("typedAnswer");if(typed)typed.disabled=true;
+ document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){current++;if(current<units[currentUnit].questions.length){showQuestion();}else{stopLessonMusic();if(!completedList.includes(currentUnit))completedList.push(currentUnit);accounts[activeUser].missionLessonDone=true;evaluateMissions();document.getElementById("resultMessage").textContent=units[currentUnit].name+" ünitesini tamamladın! +10 💎";save();updateUI();document.getElementById("resultXP").textContent=lessonXP+" XP · 💎 +10";showScreen("result");celebrate("finish");}}
+
+// Local two-player quiz battle: same prompt, first correct answer lands one point of damage.
+let battleHP=[10,10],battleAnswered=false,battleQuestionIndex=0,battleCurrent=null;
+function startBattle(){stopLessonMusic();battleHP=[10,10];battleQuestionIndex=0;battleAnswered=false;showScreen("battle");const sel=document.getElementById("arenaUnitSelect");if(sel){sel.innerHTML='<option value="all">🎲 Tüm üniteler</option>'+units.map((u,i)=>`<option value="${i}">${u.icon} ${u.name}</option>`).join("");}startCrowdSound();document.getElementById("arenaNext").classList.add("hidden");document.getElementById("arenaRestart").classList.add("hidden");renderBattleQuestion();}
+function renderBattleQuestion(){
+ battleAnswered=false;const sel=document.getElementById("arenaUnitSelect"),choice=sel?sel.value:"all";const pool=choice==="all"?units.flatMap(u=>u.questions):((units[Number(choice)]||units[0]).questions);battleCurrent=pool[Math.floor(Math.random()*pool.length)];
+ document.getElementById("arenaQuestion").textContent=String(battleCurrent[0]);document.getElementById("arenaFeedback").textContent="Şimşek ve Gölge hazır! İlk doğru cevap yumruğu indirir.";document.getElementById("arenaFeedback").className="arena-feedback";
+ window.battleOptions=[battleCurrent[1],battleCurrent[2],battleCurrent[3]].sort(()=>Math.random()-.5);const arena=document.getElementById("arenaAnswers");arena.innerHTML=[0,1].map(player=>`<div class="arena-player-answers"><strong>${player===0?"🦁 Şimşek":"🐺 Gölge"} cevapları</strong>${window.battleOptions.map((v,i)=>`<button type="button" data-player="${player}" data-option="${i}">${String.fromCharCode(65+i)} · ${v}</button>`).join("")}</div>`).join("");
+ arena.querySelectorAll("button[data-player][data-option]").forEach(button=>button.addEventListener("click",()=>{if(button.disabled||battleAnswered)return;battleAnswer(Number(button.dataset.player),window.battleOptions[Number(button.dataset.option)]);},{passive:true}));updateBattleHealth();
+}
+function battleAnswer(player,value){if(battleAnswered)return;if(value!==battleCurrent[1]){document.getElementById("arenaFeedback").textContent=(player===0?"Şimşek":"Gölge")+" yanlış cevap verdi; rakibin şansı sürüyor!";document.getElementById("arenaFeedback").className="arena-feedback";return;}battleAnswered=true;playArenaHit();crowdCheer();const target=player===0?1:0;battleHP[target]=Math.max(0,battleHP[target]-1);const winner=document.getElementById(player===0?"fighterOne":"fighterTwo"),loser=document.getElementById(target===0?"fighterOne":"fighterTwo");winner.classList.remove("punch");loser.classList.remove("hit");void winner.offsetWidth;winner.classList.add("punch");loser.classList.add("hit");document.querySelectorAll("#arenaAnswers button").forEach(b=>b.disabled=true);updateBattleHealth();if(battleHP[target]===0){const name=player===0?"ŞİMŞEK":"GÖLGE";document.getElementById("arenaFeedback").innerHTML=`<div class="arena-winner">🏆 ${name} YENDİ! 🎉</div>`;document.getElementById("arenaFeedback").className="arena-feedback win";document.getElementById("arenaRestart").classList.remove("hidden");celebrate("finish");crowdCheer();}else{document.getElementById("arenaFeedback").textContent=(player===0?"Şimşek":"Gölge")+" doğru bildi! 💥 Rakibine 1 hasar verdi.";document.getElementById("arenaFeedback").className="arena-feedback win";document.getElementById("arenaNext").classList.remove("hidden");}}
+function updateBattleHealth(){[0,1].forEach(i=>{document.getElementById(i===0?"healthOne":"healthTwo").style.width=(battleHP[i]*10)+"%";document.getElementById(i===0?"healthOneText":"healthTwoText").textContent=battleHP[i]+" / 10 CAN";});}
+function nextBattleQuestion(){battleQuestionIndex++;document.getElementById("arenaNext").classList.add("hidden");renderBattleQuestion();}
+
+const avatarCatalog=[{emoji:"🦊",name:"Tilki",cost:15},{emoji:"🐼",name:"Panda",cost:20},{emoji:"🐯",name:"Kaplan",cost:25},{emoji:"🐸",name:"Kurbağa",cost:30},{emoji:"🐲",name:"Ejderha",cost:40},{emoji:"🦄",name:"Tekboynuz",cost:50}];
+function renderAvatarShop(){const el=document.getElementById("avatarShop");if(!el)return;el.innerHTML=avatarCatalog.map(a=>{const owned=ownedAvatars.includes(a.emoji);return `<div class="avatar-item"><span class="avatar-art">${a.emoji}</span><strong>${a.name}</strong><button class="${owned?"green":""}" onclick="chooseAvatar('${a.emoji}',${a.cost})">${activeAvatar===a.emoji?"✓ Kullanılıyor":owned?"Kullan":"💎 "+a.cost+" Satın al"}</button></div>`}).join("");}
+function chooseAvatar(emoji,cost){if(!ownedAvatars.includes(emoji)){if(diamonds<cost){alert("Yeterli elmasın yok dostum!");return;}diamonds-=cost;ownedAvatars.push(emoji);}activeAvatar=emoji;avatarType="animal";avatarDesign={...avatarDesign,type:"animal",animal:emoji};document.getElementById("animalChoice").value=emoji;setAvatarType("animal");document.getElementById("avatarFallback").textContent=emoji+(avatarAccessory?" "+avatarAccessory:"");customizeAvatar();save();updateUI();celebrate("correct");}
+const photoInput=document.getElementById("photoInput"),profilePhoto=document.getElementById("profilePhoto");
+document.getElementById("changePhotoButton").addEventListener("click",()=>photoInput.click());
+photoInput.addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Lütfen resim dosyası seç.");return;}let reader=new FileReader();reader.onload=()=>{profilePhoto.src=reader.result;profilePhoto.style.display="block";document.getElementById("avatarFallback").style.display="none";try{accounts[activeUser].photo=reader.result;persistAccounts();}catch(err){alert("Fotoğraf çok büyük. Daha küçük bir fotoğraf seç.");}};reader.readAsDataURL(file);});
+try{let saved=localStorage.getItem("egePhoto");if(saved)profilePhoto.src=saved;}catch(e){}
+// Yerel ses motoru: derslerde sakin ambient piyano, arenada tribün uğultusu ve alkış.
+let soundCtx=null,lessonMusicEnabled=false,lessonMusicTimer=null,lessonNoteIndex=0,crowdNoise=null,crowdGain=null,crowdTimer=null,allSoundMuted=false,soundLevel=.28;
+function getSoundContext(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!soundCtx)soundCtx=new AC();if(soundCtx.state==="suspended")soundCtx.resume();return soundCtx;}
+function setSoundVolume(v){soundLevel=Math.max(0,Math.min(1,Number(v)/100));if(crowdGain)crowdGain.gain.value=allSoundMuted?0:soundLevel*.12;const a=document.getElementById("customMusicAudio");if(a)a.volume=allSoundMuted?0:soundLevel;}
+function toggleAllSound(){allSoundMuted=!allSoundMuted;document.getElementById("soundMuteToggle").textContent=allSoundMuted?"🔇":"🔊";setSoundVolume(soundLevel*100);if(allSoundMuted)stopLessonMusic();else if(lessonMusicEnabled)startLessonMusic();}
+function playSoftNote(freq,duration=2.4,volume=.035){const c=getSoundContext();if(!c||allSoundMuted)return;const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();o.type="sine";o.frequency.value=freq;filter.type="lowpass";filter.frequency.value=1100;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.linearRampToValueAtTime(volume*soundLevel,c.currentTime+.35);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(filter);filter.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.05);}
+function lessonMusicStep(){const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23,440,523.25,440,349.23];playSoftNote(notes[lessonNoteIndex%notes.length],2.8,.045);if(lessonNoteIndex%3===0)playSoftNote(notes[(lessonNoteIndex+4)%notes.length]/2,4.2,.025);lessonNoteIndex++;}
+function startLessonMusic(){if(allSoundMuted)return;const custom=document.getElementById("customMusicAudio");if(custom&&custom.src){if(lessonMusicTimer){clearInterval(lessonMusicTimer);lessonMusicTimer=null;}custom.volume=soundLevel;custom.play().catch(()=>{});}else{getSoundContext();if(!lessonMusicTimer){lessonMusicStep();lessonMusicTimer=setInterval(lessonMusicStep,1900);}}document.getElementById("lessonMusicToggle").textContent="⏸ Müziği durdur";document.getElementById("soundStatus").textContent="🌿 Sakin ders müziği açık";}
+function stopLessonMusic(){if(lessonMusicTimer){clearInterval(lessonMusicTimer);lessonMusicTimer=null;}const custom=document.getElementById("customMusicAudio");if(custom)custom.pause();const b=document.getElementById("lessonMusicToggle");if(b)b.textContent="▶ Ders müziği";}
+function toggleLessonMusic(){lessonMusicEnabled=!lessonMusicEnabled;if(lessonMusicEnabled)startLessonMusic();else stopLessonMusic();}
+function startCrowdSound(){const c=getSoundContext();if(!c||allSoundMuted)return;stopCrowdSound();const n=Math.floor(c.sampleRate*2.8),buffer=c.createBuffer(1,n,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(.35+.18*Math.sin(i/c.sampleRate*2*Math.PI*.7));crowdNoise=c.createBufferSource();crowdNoise.buffer=buffer;crowdNoise.loop=true;const filter=c.createBiquadFilter();filter.type="bandpass";filter.frequency.value=620;filter.Q.value=.65;crowdGain=c.createGain();crowdGain.gain.value=soundLevel*.10;crowdNoise.connect(filter);filter.connect(crowdGain);crowdGain.connect(c.destination);crowdNoise.start();crowdTimer=setInterval(()=>crowdCheer(),5200+Math.random()*3000);crowdCheer();}
+function crowdCheer(){const c=getSoundContext();if(!c||allSoundMuted)return;const now=c.currentTime;for(let i=0;i<5;i++){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type="sawtooth";o.frequency.setValueAtTime(170+Math.random()*240,now+i*.035);o.frequency.exponentialRampToValueAtTime(260+Math.random()*420,now+.28+i*.035);f.type="bandpass";f.frequency.value=850;f.Q.value=.7;g.gain.setValueAtTime(.0001,now+i*.035);g.gain.linearRampToValueAtTime(soundLevel*.025,now+.08+i*.035);g.gain.exponentialRampToValueAtTime(.0001,now+.65+i*.035);o.connect(f);f.connect(g);g.connect(c.destination);o.start(now+i*.035);o.stop(now+.7+i*.035);}}
+function stopCrowdSound(){if(crowdTimer){clearInterval(crowdTimer);crowdTimer=null;}if(crowdNoise){try{crowdNoise.stop();}catch(e){}crowdNoise=null;}crowdGain=null;}
+function playArenaHit(){if(allSoundMuted)return;const c=getSoundContext();if(!c)return;const now=c.currentTime;for(let i=0;i<3;i++){const n=Math.floor(c.sampleRate*.12),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);for(let j=0;j<n;j++)d[j]=(Math.random()*2-1)*(1-j/n);const src=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();src.buffer=buf;f.type="highpass";f.frequency.value=900;g.gain.value=soundLevel*.16;src.connect(f);f.connect(g);g.connect(c.destination);src.start(now+i*.08);}}
+const customMusicInput=document.getElementById("customMusicFile");if(customMusicInput)customMusicInput.addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const audio=document.getElementById("customMusicAudio");if(audio.src)URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(file);document.getElementById("soundStatus").textContent="🎶 Seçilen müzik: "+file.name;lessonMusicEnabled=true;startLessonMusic();});
+const volumeInput=document.getElementById("soundVolume");if(volumeInput)setSoundVolume(volumeInput.value);
+setTheme(currentTheme);updateUI();showScreen("welcome");document.getElementById("mainNav").classList.add("hidden");
+window.addEventListener("load",()=>{setTimeout(()=>{const intro=document.getElementById("yearIntro");if(intro)intro.remove();celebrate("finish");},1200);});
+</script>
+</body>
+</html>
