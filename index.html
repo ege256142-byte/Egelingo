@@ -458,8 +458,11 @@ async function registerUser(){
  if(!/^[a-z0-9_]{3,20}$/.test(clean)||pass.length<6){msg.textContent="Kullanıcı adı 3-20 karakter olmalı (İngilizce harf, rakam, _); şifre en az 6 karakter olmalı.";return;}
  msg.textContent="Hesabın oluşturuluyor…";
  try{
-  const {data,error}=await supabaseClient.auth.signUp({email:usernameEmail(clean),password:pass,options:{data:{username:clean}}});
-  if(error)throw error;
+ const {data:created,error:createError}=await supabaseClient.functions.invoke("register-user",{body:{username:clean,password:pass}});
+if(createError)throw createError;
+if(!created?.ok)throw new Error(created?.error||"Hesap oluşturulamadı.");
+const {data,error}=await supabaseClient.auth.signInWithPassword({email:usernameEmail(clean),password:pass});
+if(error)throw error;
   if(!data.user)throw new Error("Hesap oluşturulamadı. Tekrar dene.");
   if(!data.session){msg.textContent="Kayıt alındı. Giriş yapabilmek için e-posta doğrulaması kapalı olmalı; Supabase ayarını kontrol edelim.";return;}
   cloudUserId=data.user.id;
